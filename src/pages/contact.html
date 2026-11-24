@@ -1,0 +1,67 @@
+<!--
+path: /contact/
+title: Book a Free Strategy Call
+description: Book a free, no-obligation strategy call with BSOE. Tell us about your goals and we'll reply within one working day.
+nav: contact
+-->
+<section class="hero hero-small">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Get in touch</span>
+      <h1>Book your <em>free strategy call</em></h1>
+      <p class="lead">Tell us a little about yourself and what you want to achieve. We'll reply within one working day to arrange a time that suits you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split split-top split-contact">
+    <div class="form-wrap">
+      <form id="enquiry-form" data-endpoint="{{FORM_ENDPOINT}}" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="f-phone">Phone or WhatsApp <span class="muted">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="f-country">Country</label><input id="f-country" name="country" type="text" autocomplete="country-name"></div>
+          <div class="field full">
+            <label for="f-who">I am…</label>
+            <select id="f-who" name="who" required>
+              <option value="">Choose one</option>
+              <option value="HR">An HR or people professional</option>
+              <option value="Business">A business owner or aspiring entrepreneur</option>
+              <option value="Student">A student or graduate</option>
+              <option value="Retiree">Retiring or changing career</option>
+              <option value="Organisation">Representing an institution or organisation</option>
+              <option value="Summit">Interested in the AI Employability Summit</option>
+              <option value="Other">Something else</option>
+            </select>
+          </div>
+          <div class="field full"><label for="f-msg">What would you like to achieve?</label><textarea id="f-msg" name="message" required placeholder="For example: I want to use AI in my HR role, or get my first 10 customers."></textarea></div>
+          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="consent full field" style="flex-direction:row"><input type="checkbox" name="consent" value="yes" required><span>I agree that BSOE may use these details to reply to my enquiry, as set out in the <a href="/privacy-policy/">privacy notice</a>.</span></label>
+        </div>
+        <div class="btn-row"><button class="btn btn-primary" type="submit">Send my enquiry</button></div>
+        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <aside class="contact-aside">
+      <div class="card">
+        <h3>What happens next</h3>
+        <ul class="checklist">
+          <li>We reply within one working day</li>
+          <li>We agree a time for your free call</li>
+          <li>You get a recommended pathway, with no obligation</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Prefer email?</h3>
+        <p>{{EMAIL_LINK}}</p>
+        <p class="small muted">Monday–Friday, 9am–5pm UK time. We serve the UK, Nigeria and international learners.</p>
+      </div>
+      <div class="card">
+        <h3>Partnerships &amp; institutions</h3>
+        <p class="small">For AI Academy delivery, team training or partnership enquiries, choose "Representing an institution" on the form.</p>
+      </div>
+    </aside>
+  </div>
+</section>
