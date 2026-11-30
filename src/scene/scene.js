@@ -181,15 +181,15 @@ function start() {
     if (states.length > 1) els.forEach((e, n) => { const v = 1 - ss(.26, .46, Math.abs(goal - n)); e.style.opacity = v; e.style.pointerEvents = v < .3 ? 'none' : ''; });
     U.uM.value = f; U.uT.value = t; skyMat.uniforms.m.value = f; skyMat.uniforms.pan.value = (p - states.length / 2) * .035;
     eased.lerp(mouse, .05);
-    const narrow = W < 900;
+    const narrow = W < 1081;
     const side = states[i].side * (1 - f) + states[j].side * f;
     const hero = (i === 0 && states.length > 1 ? 1 - f : 0) + (j === states.length - 1 && j > i ? f : i === j && states.length > 1 ? 1 : 0);
     shift = narrow ? 0 : side * .23;
-    const dist = narrow ? Math.max(9.2, 6.4 / camera.aspect + 4.4) : 10 + hero * 2.1;
+    const dist = narrow ? (camera.aspect > 1 ? 14.5 : Math.max(9.2, 6.4 / camera.aspect + 4.4)) : 10 + hero * 2.1;
     camera.position.set(Math.sin(eased.x * .25) * 1.2, .25 - eased.y * .5, dist - .9 * Math.sin(f * Math.PI));
     camera.lookAt(0, .1, 0);
     dome.position.copy(camera.position);
-    camera.setViewOffset(W, H, -shift * W, (narrow ? H * .17 * (1 - hero) : 0) + hero * H * .012, W, H);
+    camera.setViewOffset(W, H, -shift * W, (narrow ? H * (camera.aspect > 1 ? .23 : .17) * (1 - hero) : 0) + hero * H * .012, W, H);
     group.rotation.y = Math.sin(spin) * .48 * swing + drag + eased.x * .5;
     group.rotation.x = .1 + eased.y * .16;
     group.position.y = paused ? 0 : Math.sin(t * .7) * .06;

@@ -392,7 +392,7 @@ h2 { font-size:clamp(2rem,4.8vw,3.7rem); line-height:1.06; } h3 { font-size:1.4r
 .scene h1,.scene h2 { color:#fff; margin-bottom:.3em; } .scene h2 { font-size:clamp(2.6rem,5.4vw,4.9rem); line-height:1.02; }
 .scene p { font-size:clamp(1.1rem,1.6vw,1.35rem); line-height:1.45; margin-bottom:28px; color:#fff; }
 .scene-label { color:#f5d694; font-weight:600; font-size:1.15rem; margin-bottom:14px; }
-@media (min-width:900px) { .scene-r .scene-copy { padding-left:max(48px, calc(100% - 568px)); } }
+@media (min-width:1081px) { .scene-r .scene-copy { padding-left:max(48px, calc(100% - 568px)); } }
 .scene::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(8,8,12,.66),rgba(8,8,12,.28) 42%,transparent 62%); pointer-events:none; }
 .scene-r::before { background:linear-gradient(270deg,rgba(8,8,12,.66),rgba(8,8,12,.28) 42%,transparent 62%); }
 .scene-hero { min-height:150vh; } .scene-hero::before { background:none; }
@@ -417,7 +417,7 @@ h2 { font-size:clamp(2rem,4.8vw,3.7rem); line-height:1.06; } h3 { font-size:1.4r
 .hero.hero-3d .eyebrow { background:none; border:0; padding:0; color:#f5d694; } .hero.hero-3d .btn-row { justify-content:flex-start; } .hero-3d .breadcrumb,.hero-3d .breadcrumb a { color:#e7e4de; }
 .hero-3d .motion-btn { position:absolute; z-index:3; bottom:18px; right:18px; }
 @media (max-width:1080px) { .site-nav { top:60px; max-height:calc(100vh - 60px); background:#0f1215; border-color:#2a2d30; } .nav-links a { border-color:#2a2d30; } }
-@media (max-width:899px) {
+@media (max-width:1080px) {
   .scene-copy { padding:80px 24px 64px; justify-content:flex-end; } .scene::before,.scene-r::before { background:linear-gradient(180deg,transparent,transparent); }
   .scene:not(.scene-hero) .scene-copy { background:linear-gradient(180deg,transparent 35%,rgba(8,8,12,.84) 72%); } .scene { min-height:165vh; }
   .scene-r .scene-copy { align-items:flex-start; }
@@ -426,7 +426,7 @@ h2 { font-size:clamp(2rem,4.8vw,3.7rem); line-height:1.06; } h3 { font-size:1.4r
 }
 @media (max-width:640px) { .section { padding-top:76px; padding-bottom:76px; } .scene-copy { padding-left:20px; padding-right:20px; } .scene-hero .btn-row { width:100%; gap:10px; } .scene-hero .btn { padding:12px 20px; } }
 
-@media (max-width:899px) { .scene-copy { padding-bottom:84px; } .scene-hero .scene-copy { padding-bottom:78px; } }
+@media (max-width:1080px) { .scene-copy { padding-bottom:84px; } .scene-hero .scene-copy { padding-bottom:78px; } }
 .card .tag { align-self:flex-start; }
 
 /* ---- Violet, pink & white palette (buttons stay gold) ---- */
@@ -447,6 +447,6 @@ html,.bg-dark,.site-footer { background:#140821; } .site-header { background:rgb
 .sky-violet.hero-3d { background-image:radial-gradient(circle at 85% 20%,#c02a86,transparent 52%),linear-gradient(130deg,#12051f,#43138c); }
 .is-live > .scene-light .scene-copy { text-shadow:none; color:#2a1440; } .is-live > .scene-light h2 { background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding-bottom:.08em; }
 .is-live > .scene-light p { color:#2a1440; } .is-live > .scene-light .scene-label { color:#7a1597; } .is-live > .scene-light::before { background:none; }
-@media (max-width:899px) { .is-live > .scene-light .scene-copy { background:linear-gradient(180deg,transparent 35%,rgba(255,247,254,.86) 70%) !important; } }
+@media (max-width:1080px) { .is-live > .scene-light .scene-copy { background:linear-gradient(180deg,transparent 35%,rgba(255,247,254,.86) 70%) !important; } }
 @media (max-width:1080px) { .site-nav { background:#190b2b; } }
 .bg-cream { background:linear-gradient(160deg,#fff0f8,#f6efff); } .bg-green-50,.proof { background:#faf5ff; }
