@@ -27,7 +27,7 @@ const shapes = {
       return [r * Math.cos(a), y + h * (1 - u) - .14 * u * u + S(-.04, .04), r * Math.sin(a)]; }])),
 };
 const isTree = n => n === "tree" || n === "living";
-const dust = { tree: 0xf3bd55, living: 0xff8cc8, team: 0xff8fcb, growth: 0xc07bff, cap: 0x9a6bff, sunrise: 0xff8a4c, levels: 0xb48bff, campus: 0xf3e0ff, globe: 0xff8fd0, gems: 0xffc65a, chat: 0xff7fc0, lock: 0xb9d0e8, compass: 0xd8a35a };
+const dust = { tree: 0xf3bd55, living: 0xff8cc8, team: 0xff8fcb, growth: 0xc07bff, cap: 0x9a6bff, sunrise: 0xff8a4c, levels: 0xb48bff, campus: 0xf3e0ff, globe: 0xff8fd0, gems: 0xffc65a, chat: 0xff7fc0, award: 0xffd9f2, lock: 0xb9d0e8, compass: 0xd8a35a };
 const cache = {}, built = {};
 const library = makeModels(small);
 // A glittering dissolve shared by every material of a model.

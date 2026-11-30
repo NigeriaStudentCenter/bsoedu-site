@@ -120,6 +120,16 @@ export function makeModels(small) {
       [-.35, 0, .35].forEach(i => add(b, new SphereGeometry(.09, 20, 14), gold(), i, 0, .28));
       return { g, flat: .5, tick: t => { dots.forEach((d, i) => d.position.y = Math.max(0, Math.sin(t * 3 - i * .7)) * .16); a.position.y = .55 + Math.sin(t) * .07; b.position.y = -1.15 + Math.sin(t + 2) * .09; } };
     },
+    // Crystal star award on a gold and black plinth
+    award() {
+      const g = new Group(), st = new Shape(); for (let i = 0; i < 10; i++) { const a = i / 10 * 6.2832 + Math.PI / 2, r = i % 2 ? .62 : 1.4; st[i ? "lineTo" : "moveTo"](r * Math.cos(a), r * Math.sin(a)); } st.closePath();
+      const star = add(g, ext(st, .28, .13), P({ color: 0xff8fcb, roughness: .14, metalness: .88, clearcoat: 1, iridescence: 1, iridescenceIOR: 1.5, iridescenceThicknessRange: [220, 480], emissive: 0x8a1f9e, emissiveIntensity: .22, flatShading: true }), 0, .5, 0);
+      add(g, new CylinderGeometry(.09, .3, .75, 40), gold(), 0, -.72, 0); add(g, new CylinderGeometry(.62, .72, .16, 64), gold(), 0, -1.12, 0);
+      add(g, new CylinderGeometry(.86, .98, .55, 64), P({ color: 0x16091f, roughness: .12, clearcoat: 1 }), 0, -1.47, 0); add(g, new CylinderGeometry(1.08, 1.12, .12, 64), gold(), 0, -1.8, 0);
+      const orb = [0, 1, 2, 3, 4].map(i => add(g, new OctahedronGeometry(.1), P({ color: [0xff6fb5, 0xffffff, 0xb48bff, 0xffd36b, 0xff9be0][i], roughness: .05, metalness: .4, flatShading: true })));
+      const h = glow(0xff7fd0, 5.6, .4); h.position.set(0, .7, -.8); g.add(h);
+      const tk = t => { star.rotation.y = Math.sin(t * .7) * .55; orb.forEach((m, i) => { const a = t * .5 + i * 1.2566; m.position.set(Math.cos(a) * 1.95, .7 + Math.sin(a * 1.5) * .7, Math.sin(a) * 1.1); m.rotation.set(t, t * 1.3, 0); }); }; tk(0); return { g, tick: tk };
+    },
     // Brushed-steel padlock
     lock() {
       const g = new Group(), st = P({ color: 0xb9c4cf, metalness: 1, roughness: .28, clearcoat: .5 }); add(g, new RoundedBoxGeometry(2.4, 2, .9, 6, .24), P({ color: 0x5b21b6, metalness: .7, roughness: .25, clearcoat: 1 }), 0, -.65, 0);
