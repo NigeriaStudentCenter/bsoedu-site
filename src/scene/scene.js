@@ -1,9 +1,11 @@
 // BSOE 3D journey: one set of golden leaves that re-forms into each thing we do.
-import { WebGLRenderer, Scene, PerspectiveCamera, TextureLoader, SRGBColorSpace, LinearFilter,
+import { Texture, WebGLRenderer, Scene, PerspectiveCamera, TextureLoader, SRGBColorSpace, LinearFilter,
   EquirectangularReflectionMapping, PMREMGenerator, ShaderMaterial, SphereGeometry, Mesh, BackSide,
   OctahedronGeometry, MeshStandardMaterial, InstancedMesh, InstancedBufferAttribute, Object3D,
   DirectionalLight, Group, Vector2, ACESFilmicToneMapping, BufferGeometry, Float32BufferAttribute,
-  Points, AdditiveBlending } from "three";
+  Points, AdditiveBlending, Color, Vector3, Matrix4 } from "three";
+import { makeModels } from "./models.js";
+import { MeshSurfaceSampler } from "three/examples/jsm/math/MeshSurfaceSampler.js";
 
 const root = document.querySelector("[data-stage]");
 const base = new URL("./scene/", import.meta.url);
@@ -16,49 +18,41 @@ const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const S = (a, b) => a + (b - a) * R();
 
 /* ---------- shapes: each returns a random point; parts are weighted ---------- */
-const box = (x, y, z, w, h, d) => [x + S(-w, w) / 2, y + S(-h, h) / 2, z + S(-d, d) / 2];
-const ball = (x, y, z, r) => { const u = S(-1, 1), a = S(0, TAU), k = Math.sqrt(1 - u * u), q = r * S(.93, 1); return [x + q * k * Math.cos(a), y + q * u, z + q * k * Math.sin(a)]; };
-const disc = (x, y, z, r0, r1, h) => { const a = S(0, TAU), q = Math.sqrt(S(r0 * r0, r1 * r1)); return [x + q * Math.cos(a), y + S(-h, h) / 2, z + q * Math.sin(a)]; };
 const pick = (...p) => { let t = R() * p.reduce((s, e) => s + e[0], 0); for (const [w, f] of p) if ((t -= w) <= 0) return f(); return p[0][1](); };
-const person = (x, z, k) => pick(
-  [3, () => ball(x, (.95) * k - .1, z, .52 * k)],
-  [6, () => { const u = R(), a = S(0, TAU), r = (u < .75 ? .98 - .12 * u : .89 * Math.sqrt(Math.max(0, 1 - ((u - .75) / .25) ** 2))) * k; return [x + r * Math.cos(a), (-1.75 + u * 1.95) * k - .1, z + r * .62 * Math.sin(a)]; }]);
 const shapes = {
   tree: () => pick(
     [1, () => { const a = S(0, TAU), r = .17 * S(.8, 1.2); return [r * Math.cos(a), S(-2.3, -1.2), r * Math.sin(a)]; }],
     ...[[-1.35, 1.35, 1.5], [-.5, 1.15, 1.35], [.3, .93, 1.2], [1.0, .68, 1.2]].map(([y, rad, h], i) => [5 - i, () => {
       const u = Math.sqrt(R()), a = S(0, TAU), bough = .82 + .18 * Math.abs(Math.sin(a * 5 + i)), r = rad * u * bough * S(.88, 1);
       return [r * Math.cos(a), y + h * (1 - u) - .14 * u * u + S(-.04, .04), r * Math.sin(a)]; }])),
-  team: () => pick([6, () => person(0, .5, 1.1)], [4, () => person(-1.45, -.45, .84)], [4, () => person(1.45, -.45, .84)]),
-  growth: () => pick(
-    ...[.8, 1.35, 2.0, 2.75].map((h, i) => [h + .5, () => { const f = Math.floor(R() * 5), x = -1.65 + i * .95, c = -1.9 + h / 2; return f < 2 ? box(x, c, f ? .33 : -.33, .66, h, .03) : f < 4 ? box(x + (f === 2 ? .33 : -.33), c, 0, .03, h, .66) : box(x, c + h / 2, 0, .66, .03, .66); }]),
-    [2, () => { const u = R(), x = -2 + u * 3.7, y = -.75 + u * u * 2.5; return ball(x, y, .55, .075); }],
-    [1, () => { const u = R(), s = R() < .5; return ball(1.7 - u * (s ? .58 : .1), 1.75 - u * (s ? .02 : .6), .55, .075); }]),
-  cap: () => pick(
-    [6, () => { const x = S(-1, 1), z = S(-1, 1), t = .32; return [(x - z) * 1.2, .72 + S(-.05, .05) + (x + z) * 0, (x + z) * 1.2 * (1 - t * 0)]; }],
-    [4, () => { const a = S(0, TAU), y = S(-.75, .62); return [1.12 * Math.cos(a), y, 1.12 * Math.sin(a)]; }],
-    [1.1, () => { const u = R(); return u < .45 ? ball(u / .45 * 1.75, .83, u / .45 * .5, .04) : ball(1.75, .83 - (u - .45) / .55 * 1.35, .5, .04); }],
-    [1, () => { const u = R(), a = S(0, TAU), r = .07 + u * .16; return [1.75 + r * Math.cos(a), -.45 - u * .7, .5 + r * Math.sin(a)]; }]),
-  sunrise: () => pick(
-    [6, () => { const p = ball(0, -.75, 0, 1.15); p[1] = -.75 + Math.abs(p[1] + .75); return p; }],
-    ...Array.from({ length: 9 }, (_, i) => [.55, () => { const a = Math.PI * (i + .5) / 9, q = S(1.45, 2.15); return ball(q * Math.cos(a), -.75 + q * Math.sin(a), 0, .065); }]),
-    [2, () => box(0, -.88, 0, 4.6, .07, .7)], [1.2, () => box(0, -1.25, 0, 3.3, .07, .5)], [.7, () => box(0, -1.6, 0, 2, .07, .3)]),
-  levels: () => { const i = Math.floor(R() * 5); return pick([4, () => disc(0, -1.75 + i * .87, 0, 1.62 - i * .27, 1.86 - i * .27, .2)], [.35, () => ball(0, S(-1.9, 1.9), 0, .05)]); },
-  campus: () => pick(
-    ...[-1.6, -.8, 0, .8, 1.6].map(x => [1.5, () => { const a = S(0, TAU); return [x + .19 * Math.cos(a), S(-1.1, .75), .5 + .19 * Math.sin(a)]; }]),
-    [1.6, () => box(0, .88, .3, 4.1, .2, 1.1)], [1.2, () => box(0, -1.2, .3, 4.1, .14, 1.2)], [1.4, () => box(0, -1.42, .3, 4.7, .14, 1.6)],
-    [4, () => { const u = R(), s = R() < .5 ? -1 : 1; return R() < .6 ? [s * 2.2 * u, 1 + 1.05 * (1 - u), S(-.25, .85)] : [s * 2.2 * u, 1 + 1.05 * (1 - u) * R(), .85]; }]),
-  globe: () => { const r = 1.95, lat = R() < .5, n = lat ? (Math.floor(R() * 7) - 3) * Math.PI / 8 : Math.floor(R() * 9) * Math.PI / 9, a = S(0, TAU);
-    const q = lat ? [Math.cos(n) * Math.cos(a), Math.sin(n), Math.cos(n) * Math.sin(a)] : [Math.sin(a) * Math.cos(n), Math.cos(a), Math.sin(a) * Math.sin(n)];
-    return q.map(v => v * r + S(-.03, .03)); },
 };
-const cache = {};
-const points = n => cache[n] ||= (() => { seed = 11; const o = new Float32Array(N * 3); for (let i = 0; i < N; i++) o.set(shapes[n](), i * 3); return o; })();
+const isTree = n => n === "tree" || n === "living";
+const dust = { tree: 0xf3bd55, living: 0xff8cc8, team: 0xff8fcb, growth: 0xc07bff, cap: 0x9a6bff, sunrise: 0xff8a4c, levels: 0xb48bff, campus: 0xf3e0ff, globe: 0xff8fd0, gems: 0xffc65a, chat: 0xff7fc0, lock: 0xb9d0e8, compass: 0xd8a35a };
+const cache = {}, built = {};
+const library = makeModels(small);
+// A glittering dissolve shared by every material of a model.
+const noiseGLSL = "varying vec3 vDis; uniform float uD; float hD(vec3 p){ return fract(sin(dot(p,vec3(12.99,78.23,37.72)))*43758.55); }\n";
+function dissolve(m, uD) {
+  m.onBeforeCompile = sh => { sh.uniforms.uD = uD;
+    sh.vertexShader = "varying vec3 vDis;\n" + sh.vertexShader.replace("#include <project_vertex>", "#include <project_vertex>\nvDis = mvPosition.xyz;");
+    sh.fragmentShader = noiseGLSL + sh.fragmentShader.replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>\nif (uD > .001 && hD(floor(vDis*42.)) < uD*1.02) discard;"); };
+  m.customProgramCacheKey = () => "dissolve";
+}
+const model = n => built[n] ||= (() => { if (!library[n]) return null; const m = library[n](); m.uD = { value: 1 }; m.mats = []; m.glows = [];
+  m.g.traverse(o => { if (o.isSprite) m.glows.push(o); else if (o.material && !m.mats.includes(o.material)) { m.mats.push(o.material); dissolve(o.material, m.uD); } });
+  m.wrap = new Group(); m.wrap.add(m.g); m.wrap.visible = false; return m; })();
+const points = n => cache[n] ||= (() => { seed = 11; const out = new Float32Array(N * 3);
+  if (isTree(n)) { for (let i = 0; i < N; i++) out.set(shapes.tree(), i * 3); return out; }
+  const m = model(n); m.g.updateMatrixWorld(true); const inv = new Matrix4(); m.wrap.updateMatrixWorld(true); inv.copy(m.wrap.matrixWorld).invert();
+  const list = []; m.g.traverse(o => { if (o.isMesh && !o.isInstancedMesh) { const b = (o.geometry.boundingSphere || (o.geometry.computeBoundingSphere(), o.geometry.boundingSphere)).radius; list.push([o, b * b]); } });
+  const tot = list.reduce((a, l) => a + l[1], 0), v = new Vector3(); let k = 0;
+  list.forEach(([o, a], q) => { const c = q === list.length - 1 ? N - k : Math.min(N - k, Math.round(N * a / tot)); if (c <= 0) return; const sm = new MeshSurfaceSampler(o).build(); const mx = inv.clone().multiply(o.matrixWorld); for (let i = 0; i < c; i++) { sm.sample(v); v.applyMatrix4(mx); out.set([v.x, v.y, v.z], k++ * 3); } });
+  return out; })();
 
 function start() {
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
-  const renderer = new WebGLRenderer({ canvas, antialias: !small, powerPreference: "high-performance" });
+  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.toneMapping = ACESFilmicToneMapping;
   const scene = new Scene(), camera = new PerspectiveCamera(38, 1, .1, 200);
   const loader = new TextureLoader();
@@ -68,17 +62,24 @@ function start() {
   const names = ["dawn", "night", "day"], skies = {};
   const els = [...root.querySelectorAll("[data-shape]")];
   const states = els.map(e => ({ shape: e.dataset.shape, sky: e.dataset.sky, side: +(e.dataset.side || 0) }));
-  const sky = n => skies[n] ||= load(n + (small ? "-s" : "") + ".webp");
+  const kind = n => n === 'aura' ? 1 : n === 'violet' ? 2 : 0;
+  const blank = new Texture();
+  const sky = n => kind(n) ? blank : skies[n] ||= load(n + (small ? "-s" : "") + ".webp");
   const ready = f => { if (f.startsWith(states[0].sky)) root.classList.add("is-live"); };
 
   const skyMat = new ShaderMaterial({
     side: BackSide, depthWrite: false, toneMapped: false,
-    uniforms: { a: { value: sky(states[0].sky) }, b: { value: skies[states[0].sky] }, m: { value: 0 }, pan: { value: 0 }, la: { value: 0 }, lb: { value: 0 } },
+    uniforms: { ka: { value: 0 }, kb: { value: 0 }, uT: { value: 0 }, a: { value: sky(states[0].sky) }, b: { value: sky(states[0].sky) }, m: { value: 0 }, pan: { value: 0 }, la: { value: 0 }, lb: { value: 0 } },
     vertexShader: "varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }",
-    fragmentShader: `uniform sampler2D a,b; uniform float m,pan,la,lb; varying vec3 d;
+    fragmentShader: `uniform sampler2D a,b; uniform float m,pan,la,lb,ka,kb,uT; varying vec3 d;
+      vec3 wash(float k, vec2 q){ vec2 w = q + .35*vec2(sin(q.y*3.+uT*.22), cos(q.x*2.6-uT*.18)); w += .22*vec2(sin(w.y*5.-uT*.15), cos(w.x*4.+uT*.2));
+        float x = .5+.5*sin(w.x*2.4+w.y*1.2), y = .5+.5*sin(w.y*3.1-w.x*1.4+1.);
+        return k < 1.5 ? mix(mix(vec3(.98,.95,1.),vec3(.74,.56,1.),x*.62), vec3(1.,.67,.85), y*y*.62)
+                       : mix(mix(vec3(.02,.004,.06),vec3(.16,.025,.46),x), vec3(.72,.05,.36), y*y*.72); }
+      vec3 look(float k, sampler2D s, vec2 uv, vec2 q){ return k > .5 ? wash(k,q) : texture2D(s,clamp(uv,.001,.999)).rgb; }
       void main(){ vec3 n = normalize(d); float az = atan(n.x,-n.z)+pan, el = asin(n.y);
       vec2 uv = vec2(.5+az/3.14159265, (el+.66323)/1.5708);
-      vec3 c = mix(texture2D(a,clamp(uv+vec2(-.82*la,la),.001,.999)).rgb, texture2D(b,clamp(uv+vec2(-.82*lb,lb),.001,.999)).rgb, m);
+      vec2 q = vec2(az,el)*1.5; vec3 c = mix(look(ka,a,uv+vec2(-.82*la,la),q), look(kb,b,uv+vec2(-.82*lb,lb),q), m);
       gl_FragColor = vec4(c,1.);
       #include <colorspace_fragment>
       }` });
@@ -94,23 +95,26 @@ function start() {
   const geo = new OctahedronGeometry(1, 0);
   const A = new InstancedBufferAttribute(new Float32Array(N * 3), 3), Bt = new InstancedBufferAttribute(new Float32Array(N * 3), 3), K = new InstancedBufferAttribute(new Float32Array(N), 1);
   geo.setAttribute("aA", A); geo.setAttribute("aB", Bt); geo.setAttribute("aK", K);
-  const U = { uM: { value: 0 }, uT: { value: 0 } };
+  const U = { uM: { value: 0 }, uT: { value: 0 }, uS: { value: 1 } };
   const mat = new MeshStandardMaterial({ color: 0xf3bd55, metalness: 1, roughness: .2 });
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, U);
-    s.vertexShader = "attribute vec3 aA,aB; attribute float aK; uniform float uM,uT;\n" + s.vertexShader.replace("#include <project_vertex>", `
+    s.vertexShader = "attribute vec3 aA,aB; attribute float aK; uniform float uM,uT,uS;\n" + s.vertexShader.replace("#include <project_vertex>", `
       float k = smoothstep(0.,1., clamp(uM*1.6 - aK*.6, 0., 1.));
       vec3 off = mix(aA,aB,k); float w = sin(k*3.14159);
       float an = w*(1.1+aK*1.4); off.xz = mat2(cos(an),-sin(an),sin(an),cos(an))*off.xz;
       off += w*vec3(sin(aK*91.+uT*.5),cos(aK*57.),sin(aK*37.))*.95;
       off += .012*vec3(sin(uT+aK*80.),cos(uT*.9+aK*60.),sin(uT*.8+aK*40.));
-      vec4 mvPosition = instanceMatrix*vec4(transformed,1.); mvPosition.xyz += off;
+      vec4 mvPosition = instanceMatrix*vec4(transformed*uS,1.); mvPosition.xyz += off;
       mvPosition = modelViewMatrix*mvPosition; gl_Position = projectionMatrix*mvPosition;`);
   };
   const leaves = new InstancedMesh(geo, mat, N); leaves.frustumCulled = false;
   const o = new Object3D(), size = small ? .036 : .025;
   for (let i = 0; i < N; i++) { o.rotation.set(R() * TAU, R() * TAU, R() * TAU); const s = size * S(.65, 1.35); o.scale.set(s, s * 1.5, s * .45); o.updateMatrix(); leaves.setMatrixAt(i, o.matrix); K.array[i] = R(); }
   group.add(leaves);
+  const ca = new Color(), cb = new Color(), shown = new Set();
+  const use = n => { const m = model(n); if (m && !m.wrap.parent) group.add(m.wrap); return m; };
+  const ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 
   // drifting light motes for depth
   const mp = []; for (let i = 0; i < 260; i++) mp.push(S(-9, 9), S(-5, 5), S(-9, 5));
@@ -158,26 +162,38 @@ function start() {
     if (i !== seg) {
       seg = i; A.array.set(points(states[i].shape)); Bt.array.set(points(states[j].shape)); A.needsUpdate = Bt.needsUpdate = true;
       skyMat.uniforms.a.value = sky(states[i].sky); skyMat.uniforms.b.value = sky(states[j].sky);
+      skyMat.uniforms.ka.value = kind(states[i].sky); skyMat.uniforms.kb.value = kind(states[j].sky);
       skyMat.uniforms.la.value = states[i].sky === 'night' ? .22 : 0; skyMat.uniforms.lb.value = states[j].sky === 'night' ? .22 : 0;
       if (states[j + 1]) { sky(states[j + 1].sky); setTimeout(() => points(states[j + 1].shape), 60); }
+      shown.forEach(m => m.wrap.visible = false); shown.clear();
     }
+    const ma = use(states[i].shape), mb = j !== i ? use(states[j].shape) : null;
+    const da = ss(0, .42, f), db = 1 - ss(.58, 1, f);
+    const put = (m, d, tw) => { if (!m) return; shown.add(m); m.wrap.visible = d < .995; m.uD.value = d; m.wrap.scale.setScalar(1 - d * .12); m.glows.forEach(q => q.material.opacity = q.userData.glow * (1 - d)); m.tick(t); };
+    if (ma && ma === mb) put(ma, 0); else { put(ma, da); put(mb, db); }
+    const la = isTree(states[i].shape) ? 1 : 0, lb = isTree(states[j].shape) ? 1 : 0;
+    U.uS.value = Math.max(la * (1 - f), lb * f, Math.sin(Math.min(1, Math.max(0, f)) * Math.PI) ** .6 * .8);
+    leaves.visible = U.uS.value > .01;
+    mat.color.copy(ca.set(dust[states[i].shape])).lerp(cb.set(dust[states[j].shape]), f);
+    const metal = n => n === "tree" ? 1 : n === "living" ? 0 : .55; mat.metalness = metal(states[i].shape) * (1 - f) + metal(states[j].shape) * f; mat.roughness = states[j].shape === "living" ? .2 + .35 * f : .2;
+    const fl = n => (isTree(n) ? 1 : (model(n) || {}).flat || 1), swing = fl(states[i].shape) * (1 - f) + fl(states[j].shape) * f;
+    skyMat.uniforms.uT.value = t; if (kind(states[0].sky)) root.classList.add('is-live');
+    if (states.length > 1) els.forEach((e, n) => { const v = 1 - ss(.26, .46, Math.abs(goal - n)); e.style.opacity = v; e.style.pointerEvents = v < .3 ? 'none' : ''; });
     U.uM.value = f; U.uT.value = t; skyMat.uniforms.m.value = f; skyMat.uniforms.pan.value = (p - states.length / 2) * .035;
     eased.lerp(mouse, .05);
     const narrow = W < 900;
     const side = states[i].side * (1 - f) + states[j].side * f;
     const hero = (i === 0 && states.length > 1 ? 1 - f : 0) + (j === states.length - 1 && j > i ? f : i === j && states.length > 1 ? 1 : 0);
-    const tilt = (states[i].shape === 'cap' ? 1 - f : 0) + (j > i && states[j].shape === 'cap' ? f : 0) + (i === j && states[i].shape === 'cap' ? 0 : 0);
     shift = narrow ? 0 : side * .23;
     const dist = narrow ? Math.max(9.2, 6.4 / camera.aspect + 4.4) : 10 + hero * 2.1;
     camera.position.set(Math.sin(eased.x * .25) * 1.2, .25 - eased.y * .5, dist - .9 * Math.sin(f * Math.PI));
     camera.lookAt(0, .1, 0);
     dome.position.copy(camera.position);
     camera.setViewOffset(W, H, -shift * W, (narrow ? H * .17 * (1 - hero) : 0) + hero * H * .012, W, H);
-    const free = states[i].shape === "tree" || states[i].shape === "globe" || states[i].shape === "levels";
-    group.rotation.y = (free ? 1 : 1) * (Math.sin(spin) * .48 + drag) + eased.x * .5;
-    group.rotation.x = .1 + Math.min(1, tilt) * .42 + eased.y * .16;
+    group.rotation.y = Math.sin(spin) * .48 * swing + drag + eased.x * .5;
+    group.rotation.x = .1 + eased.y * .16;
     group.position.y = paused ? 0 : Math.sin(t * .7) * .06;
-    key.intensity = 4.2 - (skyMat.uniforms.b.value === skies.night ? f : 0) * 1 ;
+    key.intensity = 4.2 - (skies.night && skyMat.uniforms.b.value === skies.night ? f : 0) * 1 ;
     renderer.render(scene, camera);
   }
   canvas.addEventListener("webglcontextlost", () => root.classList.remove("is-live"));

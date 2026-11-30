@@ -1,2 +1,2 @@
 Panoramas: "Kiara 1 Dawn", "Rogland Clear Night", "Kloppenheim 06" from Poly Haven (polyhaven.com), CC0 licence.
-3D library: three.js, MIT licence (see ../THREE-LICENSE.txt). The golden shapes are original to BSOE.
+3D library: three.js, MIT licence (see ../THREE-LICENSE.txt). Globe outlines: Natural Earth, public domain. The 3D models are original to BSOE.
