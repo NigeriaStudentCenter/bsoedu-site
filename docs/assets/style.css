@@ -452,3 +452,7 @@ html,.bg-dark,.site-footer { background:#140821; } .site-header { background:rgb
 .bg-cream { background:linear-gradient(160deg,#fff0f8,#f6efff); } .bg-green-50,.proof { background:#faf5ff; }
 
 .achieve .card { min-height:270px; } .achieve h3 { font-size:1.75rem; } .achieve .btn-row { margin-top:auto; padding-top:18px; } #achievements,#support,#return,#donate { scroll-margin-top:60px; }
+
+.safety { background:#fff; border:2px solid #c026d3; border-radius:22px; padding:26px 28px; margin:26px 0 18px; } .safety h3 { margin:0 0 8px; } .safety p,.safety ul { margin:0 0 8px; } .safety li { margin-bottom:8px; } .safety a { font-weight:600; overflow-wrap:anywhere; } .contact-aside .safety { margin-top:0; }
+.field-note { font-size:.88rem; line-height:1.5; margin:0; color:#4c4357; } .founder { align-items:start; } #founder { scroll-margin-top:60px; }
+.form-wrap > .safety { margin:0 0 26px; }

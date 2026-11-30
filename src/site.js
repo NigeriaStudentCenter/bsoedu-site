@@ -31,6 +31,19 @@
     }
   }
 
+  // Bring the safety notice above the form for people asking about returning
+  var safety = document.querySelector(".contact-aside .safety");
+  var wrap = document.querySelector(".form-wrap");
+  if (sel && safety && wrap) {
+    var home = safety.parentNode, next = safety.nextSibling;
+    var place = function () {
+      if (sel.value === "Return") wrap.insertBefore(safety, wrap.firstChild);
+      else home.insertBefore(safety, next);
+    };
+    sel.addEventListener("change", place);
+    place();
+  }
+
   // Enquiry form (FormSubmit AJAX)
   var form = document.getElementById("enquiry-form");
   if (form) {
