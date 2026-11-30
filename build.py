@@ -40,7 +40,7 @@ NAV = [
     ("hr", "/hr-professionals/", "AI for HR"),
     ("business", "/business-owners/", "Entrepreneurs"),
     ("students", "/students/", "Students"),
-    ("institutions", "/bsoe/", "Institutions"),
+    ("academy", "/ai-academy/", "AI Academy"),
     ("impact", "/impact/", "Impact"),
     ("about", "/about/", "About"),
 ]
@@ -62,6 +62,13 @@ for slug in ("start-your-ai-journey start-upskilling ai-for-hr-syllabus hr-ai-sy
              "hr-consulting-syllabus people-analytics learning-and-development-syllabus organisational-development-syllabus "
              "hr-generalist-syllabus compensation-and-benefits strategic-talent-acquisition digital-hr-syllabus "
              "hr-coordinator-syllabus people-data-and-data-insight-syllabus sourcing-and-recruitment hr-manager-syllabus").split():
+    REDIRECTS[slug] = "/hr-professionals/"
+
+for slug in ("the-next-evolutionof-the-hrbp-model 9-step-hrbp-capability-framework ai-risk-mitigation-cheat-sheet "
+             "protecting-employee-data-guide hrbp-model-implementation-roadmap stakeholder-management-playbook "
+             "article-hrs-ai-first-operating-model the-post-ai-hrbp-model hrbp-assessment-model ai-in-hr-cheat-sheet-collection "
+             "83-ai-prompts-for-hr activity-report pilot-program-goal-2 pilot-program-review mitigation-risks carousel-page "
+             "interactive-quiz ai-feasibility-quiz ai-application-activity").split():
     REDIRECTS[slug] = "/hr-professionals/"
 
 REDIRECT_PAGE = """<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Moved | BSOE</title>
