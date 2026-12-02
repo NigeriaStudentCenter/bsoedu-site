@@ -72,6 +72,25 @@ for slug in ("the-next-evolutionof-the-hrbp-model 9-step-hrbp-capability-framewo
              "interactive-quiz ai-feasibility-quiz ai-application-activity").split():
     REDIRECTS[slug] = "/hr-professionals/"
 
+# Old HR pages now live again at their original addresses (src/hr-library). Only the duplicates redirect.
+_LIB = {p.stem for p in (pathlib.Path(__file__).parent / "src" / "hr-library").glob("*.html")}
+for _s in [s for s in REDIRECTS if s in _LIB]:
+    del REDIRECTS[_s]
+REDIRECTS["the-next-evolutionof-the-hrbp-model"] = "/the-post-ai-hrbp-model/"
+REDIRECTS["hr-ai-syllabus"] = "/ai-for-hr-syllabus/"
+
+LIB_BAR = """<div class="bsoe-libbar" style="all:initial;display:block;background:#2a1747;font-family:Inter,Arial,Helvetica,sans-serif;position:relative;z-index:50">
+<div style="max-width:1200px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between">
+<a href="/" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:16px"><img src="/assets/logo-256.png" alt="" width="30" height="30" style="border-radius:50%;background:#fff">BSOE</a>
+<span style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px">
+<a href="/hr-resources/" style="all:unset;cursor:pointer;color:#f3e8ff">&larr; AI for HR library</a>
+<a href="/hr-professionals/" style="all:unset;cursor:pointer;color:#f3e8ff">AI for HR programmes</a>
+<a href="/contact/?for=HR" style="all:unset;cursor:pointer;background:linear-gradient(135deg,#c9a24a,#ecd9a3);color:#2a1747;font-weight:700;padding:8px 14px;border-radius:999px">Book a free call</a></span></div></div>
+"""
+LIB_FOOT = """<div style="all:initial;display:block;background:#2a1747;color:#e9ddf7;font-family:Inter,Arial,Helvetica,sans-serif;font-size:13px;text-align:center;padding:18px">
+&copy; The British School of Outdoor Education (BSOE) &middot; <a href="/privacy-policy/" style="color:#e9ddf7">Privacy</a> &middot; <a href="/hr-resources/" style="color:#e9ddf7">AI for HR library</a></div>
+"""
+
 REDIRECT_PAGE = """<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Moved | BSOE</title>
 <meta name="robots" content="noindex"><link rel="canonical" href="{site}{to}"><meta http-equiv="refresh" content="0; url={to}">
 </head><body><p>This page has moved to <a href="{to}">{site}{to}</a>.</p></body></html>
@@ -128,6 +147,19 @@ def build():
         dest.write_text(rebase(page))
         if not is_404:
             urls.append(SITE + meta["path"])
+    for p in sorted((SRC / "hr-library").glob("*.html")):
+        meta, rest = parse(p)
+        styles, body = rest.split("<!--BODY-->", 1)
+        # Old pages were designed for desktop: let wide tables scroll on phones instead of the whole page.
+        body = re.sub(r"<table\b", '<div class="bsoe-tablewrap"><table', body).replace("</table>", "</table></div>")
+        styles += '\n<style>.bsoe-tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media (max-width:700px){body *{min-width:0}.cover,.section{max-width:100%;box-sizing:border-box}.page{box-sizing:border-box}}</style>'
+        page = (f'<!doctype html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+                f'<title>{html.escape(meta["title"])} | BSOE</title>\n<meta name="description" content="{html.escape(meta["description"])}">\n'
+                f'<link rel="canonical" href="{SITE}{meta["path"]}">\n<link rel="icon" href="/assets/favicon.png">\n{styles.strip()}\n</head>\n<body>\n{LIB_BAR}{body}\n{LIB_FOOT}</body>\n</html>\n')
+        dest = OUT / meta["path"].strip("/") / "index.html"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(rebase(page))
+        urls.append(SITE + meta["path"])
     for slug, to in REDIRECTS.items():
         d = OUT / slug
         d.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,756 @@
+<!--
+path: /83-ai-prompts-for-hr/
+title: 83+ AI Prompts for HR
+description: HR Prompt Collection 83+ AI Prompts for HR Generic prompts lead to generic results. This free collection gives HR professionals practical AI prompt
+modified: 2026-03-19
+-->
+<style>
+    :root{
+      --dark-green:#0f4d3c;
+      --dark-green-2:#1c6b55;
+      --dark-green-3:#256f59;
+      --near-white:#fbfaf5;
+      --soft-green:#eaf3ee;
+      --line:#d8e4dc;
+      --text:#1f2a24;
+      --muted:#5f6d66;
+      --white:#ffffff;
+      --shadow:0 10px 28px rgba(0,0,0,.08);
+      --radius:20px;
+    }
+
+    *{box-sizing:border-box}
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:var(--near-white);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    .wrap{
+      max-width:1200px;
+      margin:0 auto;
+      padding:28px 18px 56px;
+    }
+
+    .hero{
+      background:linear-gradient(135deg,var(--dark-green),var(--dark-green-2)) !important;
+      color:#ffffff !important;
+      border-radius:28px;
+      padding:38px 30px;
+      box-shadow:var(--shadow);
+      margin-bottom:22px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,.08), transparent 30%),
+        radial-gradient(circle at bottom left, rgba(255,255,255,.06), transparent 28%);
+      pointer-events:none;
+    }
+
+    .hero > *{
+      position:relative;
+      z-index:1;
+    }
+
+    .eyebrow{
+      display:inline-block;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      color:#ffffff !important;
+      border-radius:999px;
+      padding:8px 12px;
+      font-size:.9rem;
+      font-weight:700;
+      margin-bottom:14px;
+      -webkit-text-fill-color:#ffffff !important;
+    }
+
+    .hero h1{
+      margin:0 0 12px;
+      font-size:2.8rem;
+      line-height:1.03;
+      color:#ffffff !important;
+      -webkit-text-fill-color:#ffffff !important;
+      letter-spacing:.2px;
+    }
+
+    .hero h1 span,
+    .hero .title,
+    .hero *[class*="title"]{
+      color:#ffffff !important;
+      -webkit-text-fill-color:#ffffff !important;
+    }
+
+    .hero p{
+      margin:0;
+      max-width:860px;
+      color:rgba(255,255,255,.94) !important;
+      -webkit-text-fill-color:rgba(255,255,255,.94) !important;
+      font-size:1.03rem;
+    }
+
+    .section{
+      background:var(--near-white) !important;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:24px 22px;
+      margin-bottom:18px;
+    }
+
+    .kicker{
+      display:inline-block;
+      background:var(--soft-green);
+      color:var(--dark-green);
+      border-radius:999px;
+      padding:7px 12px;
+      font-size:.88rem;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    h2{
+      margin:0 0 10px;
+      color:var(--dark-green);
+      font-size:1.55rem;
+      line-height:1.2;
+    }
+
+    h3{
+      margin:0 0 8px;
+      color:var(--dark-green);
+      font-size:1.06rem;
+    }
+
+    p{
+      margin:0 0 14px;
+    }
+
+    .lead{
+      color:var(--muted);
+      max-width:980px;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:16px;
+      margin-top:16px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:16px;
+      margin-top:16px;
+    }
+
+    .grid-4{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:16px;
+      margin-top:16px;
+    }
+
+    .card{
+      background:var(--near-white) !important;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+      box-shadow:0 6px 18px rgba(0,0,0,.04);
+    }
+
+    .soft{
+      background:var(--soft-green) !important;
+    }
+
+    .pill{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:.8rem;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    .pill.green{
+      background:var(--soft-green);
+      color:var(--dark-green);
+    }
+
+    .pill.sky{
+      background:#e7f7fe;
+      color:#006c95;
+    }
+
+    .pill.gold{
+      background:#fff2dc;
+      color:#8a5400;
+    }
+
+    ul{
+      margin:10px 0 0 18px;
+      padding:0;
+    }
+
+    li{
+      margin:0 0 8px;
+    }
+
+    .toc{
+      columns:2;
+      gap:40px;
+      margin-top:14px;
+    }
+
+    .toc li{
+      break-inside:avoid;
+      margin-bottom:10px;
+    }
+
+    .matrix{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:16px;
+      margin-top:16px;
+    }
+
+    .tool{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+      background:var(--near-white);
+      box-shadow:0 6px 18px rgba(0,0,0,.04);
+    }
+
+    .tool.chatgpt{border-top:6px solid #31baf2}
+    .tool.gemini{border-top:6px solid #8b78ff}
+    .tool.perplexity{border-top:6px solid #f39a0a}
+
+    .compare{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:16px;
+      margin-top:16px;
+    }
+
+    .good{
+      background:#f4fbf6;
+      border:1px solid #cfe5d6;
+      border-radius:18px;
+      padding:18px;
+    }
+
+    .bad{
+      background:#fff6f3;
+      border:1px solid #f0d2c8;
+      border-radius:18px;
+      padding:18px;
+    }
+
+    .prompt-box{
+      background:#173328;
+      color:#f4fff8;
+      border-radius:16px;
+      padding:16px;
+      font-size:.92rem;
+      line-height:1.5;
+      overflow:auto;
+      white-space:pre-wrap;
+      border:1px solid #295243;
+    }
+
+    .table-wrap{
+      overflow-x:auto;
+      margin-top:16px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      background:var(--near-white);
+      border:1px solid var(--line);
+      border-radius:16px;
+      overflow:hidden;
+      font-size:.94rem;
+    }
+
+    th,td{
+      padding:12px 14px;
+      border-bottom:1px solid var(--line);
+      text-align:left;
+      vertical-align:top;
+    }
+
+    th{
+      background:var(--dark-green);
+      color:#ffffff;
+      font-weight:700;
+    }
+
+    tr:nth-child(even) td{
+      background:#f7faf8;
+    }
+
+    .accordion{
+      margin-top:16px;
+      display:grid;
+      gap:12px;
+    }
+
+    details{
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:var(--near-white);
+      overflow:hidden;
+    }
+
+    details[open]{
+      box-shadow:0 6px 18px rgba(0,0,0,.05);
+    }
+
+    summary{
+      list-style:none;
+      cursor:pointer;
+      padding:16px 18px;
+      font-weight:700;
+      color:var(--dark-green);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      background:#f9fbfa;
+    }
+
+    summary::-webkit-details-marker{
+      display:none;
+    }
+
+    .summary-right{
+      color:var(--muted);
+      font-weight:600;
+      font-size:.9rem;
+    }
+
+    .details-body{
+      padding:0 18px 18px;
+      color:var(--text);
+      background:var(--near-white);
+    }
+
+    .prompt-list{
+      display:grid;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .prompt-item{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px 14px;
+      background:#fbfbf8;
+    }
+
+    .prompt-item strong{
+      color:var(--dark-green);
+      display:block;
+      margin-bottom:4px;
+    }
+
+    .operating-model{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:16px;
+      margin-top:16px;
+    }
+
+    .shift{
+      background:var(--near-white);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      box-shadow:0 6px 18px rgba(0,0,0,.04);
+    }
+
+    .shift .num{
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background:var(--dark-green);
+      color:#fff;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    .footer-banner{
+      background:linear-gradient(135deg,var(--dark-green),var(--dark-green-2));
+      color:#fff;
+      border-radius:22px;
+      padding:22px;
+      text-align:center;
+      box-shadow:var(--shadow);
+    }
+
+    .footer-banner strong{
+      color:#ffffff;
+    }
+
+    @media (max-width: 980px){
+      .grid-2,.grid-3,.grid-4,.matrix,.compare,.operating-model{
+        grid-template-columns:1fr;
+      }
+
+      .toc{
+        columns:1;
+      }
+
+      .hero h1{
+        font-size:2.2rem;
+      }
+    }
+  </style>
+<!--BODY-->
+<div class="wrap">
+
+    <section class="hero">
+      <div class="eyebrow">HR Prompt Collection</div>
+      <h1>83+ AI Prompts for HR</h1>
+      <p>
+        Generic prompts lead to generic results. This free collection gives HR professionals practical AI prompt examples to get better outputs faster, with less trial and error.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="kicker">What’s inside</div>
+      <h2>AI prompts for HR collection</h2>
+      <p class="lead">
+        Download the collection to access 10 cheat sheets with 83+ AI prompts for HR, plus guidance on choosing the right AI tools for different HR tasks.
+      </p>
+
+      <div class="grid-2">
+        <div class="card soft">
+          <ul>
+            <li>ChatGPT vs. Gemini vs. Perplexity HR Use Matrix: Choose the right tool for each HR task</li>
+            <li>Good vs. Bad AI Prompts: See what makes a prompt stronger</li>
+            <li>Top AI Tools for HR: Compare tools by HR function</li>
+            <li>ChatGPT Prompts for HR: 20 prompts across the employee life cycle</li>
+            <li>Gemini Prompts for HR: 16 prompts for key HR tasks</li>
+          </ul>
+        </div>
+        <div class="card soft">
+          <ul>
+            <li>HR Analytics Prompts: 15 prompts for data, planning, and reporting</li>
+            <li>AI for Excel: 20 prompts for everyday HR data work</li>
+            <li>AI Résumé Prompts: 14 prompts to improve your CV</li>
+            <li>AI Agents for HR: Explore AI tools for automation and workflows</li>
+            <li>AI-First HR Operating Model: Learn 9 shifts for embedding AI in HR</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="kicker">Guide map</div>
+      <h2>What the guide covers</h2>
+      <ol class="toc">
+        <li>ChatGPT vs Gemini vs Perplexity: HR Use Matrix</li>
+        <li>Good vs Bad AI Prompts</li>
+        <li>Top AI Tools for HR</li>
+        <li>ChatGPT Prompts for HR</li>
+        <li>Gemini Prompts for HR</li>
+        <li>HR Analytics Prompts</li>
+        <li>AI for Excel: Prompts for HR Professionals</li>
+        <li>AI Résumé Prompts for HR</li>
+        <li>AI Agents for HR: Which Tool To Start With</li>
+        <li>AI-First HR Operating Model: 9 Shifts To Consider</li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <div class="kicker">Use matrix</div>
+      <h2>ChatGPT vs Gemini vs Perplexity for HR</h2>
+      <p class="lead">
+        Pick the tool that best fits the task. One is strongest for drafting and structured HR writing, one works especially well in Google-based workflows, and one is best when you need cited public information.
+      </p>
+
+      <div class="matrix">
+        <div class="tool chatgpt">
+          <span class="pill sky">ChatGPT</span>
+          <h3>Best for drafting, structuring, and HR writing</h3>
+          <ul>
+            <li>Draft job descriptions and interview guides</li>
+            <li>Create policy summaries and internal HR communications</li>
+            <li>Build performance review templates and manager toolkits</li>
+            <li>Summarize survey comments and meeting notes</li>
+            <li>Generate learning content and onboarding drafts</li>
+            <li>Support HRBPs with strategy and planning drafts</li>
+          </ul>
+        </div>
+
+        <div class="tool gemini">
+          <span class="pill green">Gemini</span>
+          <h3>Best for Google Workspace and connected content</h3>
+          <ul>
+            <li>Draft and personalize candidate emails in Gmail</li>
+            <li>Build role documents and onboarding guides in Docs</li>
+            <li>Organize HR data in Sheets</li>
+            <li>Summarize long documents and transcripts</li>
+            <li>Create training materials inside Google workflows</li>
+            <li>Speed up recurring HR admin tasks</li>
+          </ul>
+        </div>
+
+        <div class="tool perplexity">
+          <span class="pill gold">Perplexity</span>
+          <h3>Best for research, benchmarking, and cited answers</h3>
+          <ul>
+            <li>Research labor laws and policy trends</li>
+            <li>Benchmark HR practices using public sources</li>
+            <li>Create cited FAQs for employees</li>
+            <li>Support external market and compensation research</li>
+            <li>Find current examples and references quickly</li>
+            <li>Curate source-based learning resources</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="kicker">Prompt quality</div>
+      <h2>Good vs bad AI prompts</h2>
+
+      <div class="compare">
+        <div class="good">
+          <span class="pill green">Good prompt</span>
+          <div class="prompt-box">You are an HR recruiter at a mid-sized company.
+Task: draft a job description for [Job Title].
+Context: level [x], team [x], location [x], reports to [x], must-haves [x], nice-to-haves [x], salary range [x], tone [x].
+Output: a complete JD with sections, 10 ATS keywords, and a short bias check.
+Constraints: use inclusive language, keep sentences short, avoid jargon, do not add legal claims.
+Before writing: ask 3–5 clarifying questions.
+After writing: list assumptions and anything that should be reviewed.</div>
+          <ul>
+            <li><strong>Clear role:</strong> tells the AI who it is acting as</li>
+            <li><strong>Specific task:</strong> says exactly what is needed</li>
+            <li><strong>Relevant context:</strong> gives level, location, scope, and must-haves</li>
+            <li><strong>Usable format:</strong> asks for structured output</li>
+            <li><strong>Guardrails:</strong> sets limits and reduces risk</li>
+            <li><strong>Clarifying questions:</strong> improves quality</li>
+          </ul>
+        </div>
+
+        <div class="bad">
+          <span class="pill gold">Bad prompt</span>
+          <div class="prompt-box">Can you write a job description for a Senior People Partner?
+Make it engaging and modern.
+Include responsibilities and requirements.
+We want someone who is a culture fit and can hit the ground running.</div>
+          <ul>
+            <li>Too vague, so the result becomes generic</li>
+            <li>No context like level, location, or reporting line</li>
+            <li>No output format</li>
+            <li>No guidance on legal, bias, or tone risks</li>
+            <li>No clarifying questions</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="kicker">Tools</div>
+      <h2>Top AI tools for HR</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>HR area</th>
+              <th>Tool</th>
+              <th>What it does</th>
+              <th>How HR can use it</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Talent acquisition</td><td>HiredScore / Fetcher</td><td>Screening, sourcing, matching</td><td>Shortlists candidates and speeds up early hiring activity</td></tr>
+            <tr><td>Onboarding</td><td>Talmundo / Coursebox</td><td>Workflow and learning support</td><td>Makes onboarding more structured and personalized</td></tr>
+            <tr><td>Performance</td><td>Effy AI / Peoplebox</td><td>Feedback, goals, reviews</td><td>Improves performance conversations and goal tracking</td></tr>
+            <tr><td>Learning</td><td>Lingio / SC Training</td><td>AI-assisted training content</td><td>Builds engaging learning experiences faster</td></tr>
+            <tr><td>Analytics</td><td>Visier</td><td>Workforce dashboards and insight</td><td>Supports turnover, headcount, and workforce planning analysis</td></tr>
+            <tr><td>Career mobility</td><td>Eightfold.ai / Gloat</td><td>Skills and internal mobility matching</td><td>Identifies talent gaps and internal opportunities</td></tr>
+            <tr><td>Engagement</td><td>inFeedo / Witty</td><td>Feedback, language, attrition signals</td><td>Improves listening and communication quality</td></tr>
+            <tr><td>General productivity</td><td>ChatGPT / ClickUp AI / Maestra</td><td>Drafting, summarizing, transcription</td><td>Supports day-to-day HR writing, analysis, and reporting</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="kicker">Prompt libraries</div>
+      <h2>Prompt collections by use case</h2>
+      <p class="lead">
+        These are tighter starter examples you can copy and adapt for real HR work.
+      </p>
+
+      <div class="accordion">
+        <details open>
+          <summary>
+            <span>ChatGPT prompts for HR</span>
+            <span class="summary-right">20 prompts across the employee life cycle</span>
+          </summary>
+          <div class="details-body">
+            <div class="prompt-list">
+              <div class="prompt-item"><strong>Job description</strong>Create a job description for a [position], including responsibilities, requirements, reporting line, and inclusive wording.</div>
+              <div class="prompt-item"><strong>Employer branding</strong>List 7 social media post ideas to strengthen employer branding for [industry/company type].</div>
+              <div class="prompt-item"><strong>Screening questions</strong>Provide 10 screening questions for a [job title].</div>
+              <div class="prompt-item"><strong>Offer email</strong>Draft an offer email for a [job title] with start date and salary details.</div>
+              <div class="prompt-item"><strong>Onboarding</strong>Create a 30-day onboarding check-in survey with 10 questions.</div>
+              <div class="prompt-item"><strong>Recognition</strong>Give 10 non-monetary employee recognition ideas.</div>
+              <div class="prompt-item"><strong>Coaching</strong>Create 10 coaching questions for a [role/team].</div>
+              <div class="prompt-item"><strong>Offboarding</strong>Create an HR exit checklist for voluntary resignations.</div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span>Gemini prompts for HR</span>
+            <span class="summary-right">16 prompts for key HR tasks</span>
+          </summary>
+          <div class="details-body">
+            <div class="prompt-list">
+              <div class="prompt-item"><strong>Inclusive JD</strong>Draft a job description for [role] with level, team, location, must-haves, nice-to-haves, compensation, and tone.</div>
+              <div class="prompt-item"><strong>Interview plan</strong>Create a structured interview plan for [role], including stages and competencies.</div>
+              <div class="prompt-item"><strong>Offer checklist</strong>Create an offer letter checklist for [location/role/pay structure].</div>
+              <div class="prompt-item"><strong>Rejection templates</strong>Write 5 rejection messages for different stages of hiring.</div>
+              <div class="prompt-item"><strong>OKRs</strong>Create 3 OKR options for [role/team] linked to [priority].</div>
+              <div class="prompt-item"><strong>Performance summary</strong>Draft a review summary template for [job family/level].</div>
+              <div class="prompt-item"><strong>Learning path</strong>Create a 6-week learning path to build [skill].</div>
+              <div class="prompt-item"><strong>SOP</strong>Draft a standard operating procedure for [HR process].</div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span>HR analytics prompts</span>
+            <span class="summary-right">15 prompts for data, planning, and reporting</span>
+          </summary>
+          <div class="details-body">
+            <div class="prompt-list">
+              <div class="prompt-item"><strong>Turnover</strong>Calculate turnover rate by department over the last 12 months using these fields.</div>
+              <div class="prompt-item"><strong>Headcount</strong>Summarize monthly headcount for the last 6 months.</div>
+              <div class="prompt-item"><strong>Attrition by tenure</strong>Group leavers into tenure bands and show counts.</div>
+              <div class="prompt-item"><strong>Time to fill</strong>Calculate average time to fill by role and overall.</div>
+              <div class="prompt-item"><strong>DEI metrics</strong>Suggest 5–7 meaningful DEI metrics and explain why they matter.</div>
+              <div class="prompt-item"><strong>Forecasting</strong>Build a simple headcount forecast using historical growth and hiring targets.</div>
+              <div class="prompt-item"><strong>Skills gaps</strong>Highlight critical skills gaps by team or role family.</div>
+              <div class="prompt-item"><strong>Leadership summary</strong>Turn workforce data into 3 clear talking points for leaders.</div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span>AI for Excel</span>
+            <span class="summary-right">20 prompts for everyday HR data work</span>
+          </summary>
+          <div class="details-body">
+            <div class="prompt-list">
+              <div class="prompt-item"><strong>COUNTIF</strong>Write a formula to count candidates with status “Hired”.</div>
+              <div class="prompt-item"><strong>Full name</strong>Combine first name and last name into one field.</div>
+              <div class="prompt-item"><strong>Missing values</strong>Return “Missing” if a cell is empty and “OK” if filled.</div>
+              <div class="prompt-item"><strong>Years of service</strong>Calculate years of service using hire date and today’s date.</div>
+              <div class="prompt-item"><strong>Conditional formatting</strong>Highlight employees with more than 5 years’ service.</div>
+              <div class="prompt-item"><strong>AVERAGEIFS</strong>Calculate average salary for the HR department only.</div>
+              <div class="prompt-item"><strong>XLOOKUP</strong>Find department name from employee ID.</div>
+              <div class="prompt-item"><strong>FILTER</strong>Show employees earning above a threshold and with high tenure.</div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span>AI résumé prompts</span>
+            <span class="summary-right">14 prompts to improve your CV</span>
+          </summary>
+          <div class="details-body">
+            <div class="prompt-list">
+              <div class="prompt-item"><strong>First draft</strong>Create a résumé for an HR Generalist with 3 years’ experience, including summary, skills, achievements, certifications, and education.</div>
+              <div class="prompt-item"><strong>Job-targeted CV</strong>Write a résumé for an HRBP applying to a large tech company and mirror the terminology in this job description.</div>
+              <div class="prompt-item"><strong>Professional summary</strong>Generate a concise summary for an early-career HR professional targeting a generalist role.</div>
+              <div class="prompt-item"><strong>Gap analysis</strong>Compare my résumé with this JD and highlight missing or weak keywords and skills.</div>
+              <div class="prompt-item"><strong>ATS rewrite</strong>Standardize headings, remove formatting risks, and insert keywords naturally.</div>
+              <div class="prompt-item"><strong>Highlight AI skills</strong>Add measurable bullets showing HR tech, analytics, and AI workflow experience.</div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="kicker">AI agents</div>
+      <h2>AI agents for HR: where to start</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Description</th>
+              <th>Example HR use case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>ChatGPT Agent Mode</td><td>Plans and executes multi-step tasks across documents and structured inputs</td><td>Aggregates attrition spreadsheets and drafts an HR summary report</td></tr>
+            <tr><td>Claude Cowork</td><td>Desktop-style assistant for multi-file workflows</td><td>Combines review notes and groups themes by competency</td></tr>
+            <tr><td>Manus</td><td>Goal-based workflow planner</td><td>Designs a structured onboarding workflow end to end</td></tr>
+            <tr><td>n8n</td><td>No-code automation builder</td><td>Triggers reminders, routes forms, and updates records automatically</td></tr>
+            <tr><td>Microsoft 365 Copilot agents</td><td>Built into enterprise content and productivity apps</td><td>Turns HR data into workforce planning slides and summaries</td></tr>
+            <tr><td>Moveworks / Kore.ai</td><td>Conversational service and workflow agents</td><td>Answers policy questions and routes employee cases</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="kicker">Operating model</div>
+      <h2>AI-first HR operating model: 9 shifts to consider</h2>
+      <p class="lead">
+        Embedding AI into HR is not only about tools. It also changes service delivery, roles, data, and the way HR partners with the business.
+      </p>
+
+      <div class="operating-model">
+        <div class="shift"><div class="num">1</div><h3>Adopt a digital-first approach</h3><p>Build AI into the core employee and manager experience.</p></div>
+        <div class="shift"><div class="num">2</div><h3>Expand self-service support</h3><p>Use AI assistants to handle common, repeatable HR requests.</p></div>
+        <div class="shift"><div class="num">3</div><h3>Organize work into solution teams</h3><p>Reduce silos and focus teams around outcomes.</p></div>
+        <div class="shift"><div class="num">4</div><h3>Design around employee needs</h3><p>Make HR services easier, faster, and more relevant.</p></div>
+        <div class="shift"><div class="num">5</div><h3>Orchestrate workflows end to end</h3><p>Connect HR processes instead of managing them in isolation.</p></div>
+        <div class="shift"><div class="num">6</div><h3>Elevate HRBPs strategically</h3><p>Free them from admin and equip them with better insight.</p></div>
+        <div class="shift"><div class="num">7</div><h3>Build agility into the model</h3><p>Stay ready for workforce, policy, and market changes.</p></div>
+        <div class="shift"><div class="num">8</div><h3>Unify data and platforms</h3><p>Create a stronger foundation for reporting, automation, and planning.</p></div>
+        <div class="shift"><div class="num">9</div><h3>Own employee productivity</h3><p>Help employees use AI tools confidently and effectively.</p></div>
+      </div>
+    </section>
+
+    <section class="footer-banner">
+      <p style="margin:0;font-size:1.05rem;">
+        <strong>Use better prompts to get better HR outcomes.</strong>
+        This guide is a practical starting point for stronger drafting, smarter workflows, and better AI adoption in HR.
+      </p>
+    </section>
+
+  </div>

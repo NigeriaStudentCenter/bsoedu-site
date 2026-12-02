@@ -1,4 +1,730 @@
-<!doctype html><html lang="en-GB"><head>
-  <meta name="robots" content="noindex"><meta charset="utf-8"><title>Moved | BSOE</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="https://bsoedu.org/hr-professionals/"><meta http-equiv="refresh" content="0; url=/bsoedu-site/hr-professionals/">
-</head><body><p>This page has moved to <a href="/bsoedu-site/hr-professionals/">https://bsoedu.org/hr-professionals/</a>.</p></body></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI For HR Syllabus | BSOE</title>
+<meta name="description" content="Program Syllabus Artificial Intelligence for HR A practical online certification program designed to help HR professionals understand AI, apply it in real">
+<link rel="canonical" href="https://bsoedu.org/ai-for-hr-syllabus/">
+<link rel="icon" href="/bsoedu-site/assets/favicon.png">
+<style>
+    :root{
+      --green-900:#0b3d2e;
+      --green-800:#0f4d3a;
+      --green-700:#16624a;
+      --green-600:#1f7a5c;
+      --gold:#d9b96e;
+      --gold-soft:#f6ead0;
+      --bg:#f7fbf8;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#5b6472;
+      --border:#d7e5dc;
+      --shadow:0 10px 28px rgba(15,77,58,0.10);
+      --radius:22px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:"Segoe UI", Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg,#f6fbf8 0%, #fbfaf5 100%);
+      line-height:1.6;
+    }
+
+    .page{
+      max-width:1180px;
+      margin:0 auto;
+      padding:24px;
+    }
+
+    .hero{
+      background:
+        radial-gradient(circle at top right, rgba(217,185,110,0.22), transparent 28%),
+        linear-gradient(135deg, var(--green-900), var(--green-700));
+      color:#fff;
+      border-radius:28px;
+      padding:48px 40px;
+      box-shadow:var(--shadow);
+      margin-bottom:24px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero:after{
+      content:"";
+      position:absolute;
+      right:-60px;
+      bottom:-60px;
+      width:240px;
+      height:240px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.06);
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:28px;
+      align-items:center;
+      position:relative;
+      z-index:1;
+    }
+
+    .eyebrow{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.12);
+      border:1px solid rgba(255,255,255,0.14);
+      font-size:12px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-weight:700;
+      margin-bottom:18px;
+    }
+
+    .hero h1{
+      margin:0 0 12px;
+      font-size:46px;
+      line-height:1.08;
+      font-weight:800;
+    }
+
+    .hero p{
+      margin:0 0 18px;
+      font-size:18px;
+      color:rgba(255,255,255,0.92);
+      max-width:720px;
+    }
+
+    .badge-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:16px;
+    }
+
+    .badge{
+      background:rgba(255,255,255,0.10);
+      border:1px solid rgba(255,255,255,0.14);
+      border-radius:14px;
+      padding:10px 14px;
+      font-size:13px;
+      color:#fff;
+    }
+
+    .hero-card{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.14);
+      border-radius:24px;
+      padding:16px;
+      backdrop-filter:blur(4px);
+    }
+
+    .section{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:30px 28px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.04);
+      margin-bottom:20px;
+    }
+
+    .pill{
+      display:inline-block;
+      background:#eaf5ef;
+      color:var(--green-800);
+      padding:7px 12px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.04em;
+      margin-bottom:12px;
+    }
+
+    h2{
+      margin:0 0 12px;
+      font-size:30px;
+      line-height:1.2;
+      color:var(--green-800);
+    }
+
+    h3{
+      margin:0 0 10px;
+      font-size:20px;
+      color:var(--green-700);
+    }
+
+    p{
+      margin:0 0 12px;
+    }
+
+    .lead{
+      font-size:17px;
+      color:var(--muted);
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+      margin-top:16px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:16px;
+    }
+
+    .grid-4{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+      margin-top:16px;
+    }
+
+    .card{
+      background:linear-gradient(180deg,#ffffff 0%, #f8fcf9 100%);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:20px;
+    }
+
+    .card.highlight{
+      background:linear-gradient(180deg,#fffdf7 0%, #fff7ea 100%);
+      border-color:#ead9b0;
+    }
+
+    .card.soft{
+      background:linear-gradient(180deg,#ffffff 0%, #fafcfb 100%);
+    }
+
+    .stat{
+      border-left:5px solid var(--gold);
+      padding-left:14px;
+    }
+
+    .stat strong{
+      display:block;
+      font-size:28px;
+      color:var(--green-800);
+      line-height:1.1;
+      margin-bottom:8px;
+    }
+
+    .timeline{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:14px;
+      margin-top:18px;
+    }
+
+    .timeline-box{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:18px;
+      min-height:150px;
+    }
+
+    .timeline-num{
+      width:40px;
+      height:40px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--green-800),var(--green-600));
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      margin-bottom:12px;
+    }
+
+    .course-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+      margin-top:18px;
+    }
+
+    .course{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:20px;
+      overflow:hidden;
+    }
+
+    .course-head{
+      background:linear-gradient(135deg,var(--green-800),var(--green-600));
+      color:#fff;
+      padding:18px 20px;
+    }
+
+    .course-head h3{
+      margin:0 0 6px;
+      color:#fff;
+      font-size:22px;
+    }
+
+    .course-head p{
+      margin:0;
+      color:rgba(255,255,255,0.90);
+      font-size:14px;
+    }
+
+    .course-body{
+      padding:20px;
+    }
+
+    .module{
+      margin-bottom:16px;
+      padding-bottom:16px;
+      border-bottom:1px solid #e6efe8;
+    }
+
+    .module:last-child{
+      margin-bottom:0;
+      padding-bottom:0;
+      border-bottom:none;
+    }
+
+    .module h4{
+      margin:0 0 8px;
+      color:var(--green-700);
+      font-size:17px;
+    }
+
+    ul{
+      margin:10px 0 0 18px;
+      padding:0;
+    }
+
+    li{ margin-bottom:8px; }
+
+    .callout{
+      background:linear-gradient(135deg,#eef8f2,#fffaf0);
+      border:1px solid #e7dcc0;
+      border-left:6px solid var(--gold);
+      border-radius:18px;
+      padding:18px;
+      margin-top:16px;
+    }
+
+    .footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+      padding:10px 0 20px;
+    }
+
+    svg{width:100%;height:auto;display:block}
+
+    @media (max-width: 980px){
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .course-grid,
+      .timeline{
+        grid-template-columns:1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px){
+      .page{padding:14px;}
+      .hero{padding:30px 22px;}
+      .hero h1{font-size:32px;}
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .course-grid,
+      .timeline{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
+
+<style>.bsoe-tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media (max-width:700px){body *{min-width:0}.cover,.section{max-width:100%;box-sizing:border-box}.page{box-sizing:border-box}}</style>
+</head>
+<body>
+<div class="bsoe-libbar" style="all:initial;display:block;background:#2a1747;font-family:Inter,Arial,Helvetica,sans-serif;position:relative;z-index:50">
+<div style="max-width:1200px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between">
+<a href="/bsoedu-site/" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:16px"><img src="/bsoedu-site/assets/logo-256.png" alt="" width="30" height="30" style="border-radius:50%;background:#fff">BSOE</a>
+<span style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px">
+<a href="/bsoedu-site/hr-resources/" style="all:unset;cursor:pointer;color:#f3e8ff">&larr; AI for HR library</a>
+<a href="/bsoedu-site/hr-professionals/" style="all:unset;cursor:pointer;color:#f3e8ff">AI for HR programmes</a>
+<a href="/bsoedu-site/contact/?for=HR" style="all:unset;cursor:pointer;background:linear-gradient(135deg,#c9a24a,#ecd9a3);color:#2a1747;font-weight:700;padding:8px 14px;border-radius:999px">Book a free call</a></span></div></div>
+
+<div class="page">
+
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Program Syllabus</div>
+          <h1>Artificial Intelligence for HR</h1>
+          <p>
+            A practical online certification program designed to help HR professionals understand AI,
+            apply it in real HR work, build stronger strategy, and develop future-ready capability.
+          </p>
+          <div class="badge-row">
+            <div class="badge">Online self-paced learning</div>
+            <div class="badge">Approx. 35 hours</div>
+            <div class="badge">12 months access</div>
+            <div class="badge">Certificate on completion</div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <svg viewBox="0 0 520 320" role="img" aria-label="AI for HR learning illustration">
+            <rect x="0" y="0" width="520" height="320" rx="24" fill="rgba(255,255,255,0.06)"/>
+            <rect x="46" y="58" width="160" height="196" rx="20" fill="#ffffff" opacity="0.92"/>
+            <rect x="78" y="90" width="96" height="18" rx="9" fill="#0f4d3a"/>
+            <rect x="78" y="122" width="112" height="12" rx="6" fill="#d9b96e"/>
+            <rect x="78" y="144" width="92" height="12" rx="6" fill="#d9b96e" opacity="0.78"/>
+            <circle cx="126" cy="196" r="26" fill="#eaf5ef"/>
+            <path d="M114 196 L123 205 L140 186" fill="none" stroke="#16624a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <rect x="250" y="46" width="214" height="46" rx="14" fill="#ffffff" opacity="0.16"/>
+            <rect x="250" y="106" width="214" height="46" rx="14" fill="#ffffff" opacity="0.16"/>
+            <rect x="250" y="166" width="214" height="46" rx="14" fill="#ffffff" opacity="0.16"/>
+            <rect x="250" y="226" width="214" height="46" rx="14" fill="#d9b96e"/>
+
+            <text x="270" y="76" font-size="16" fill="#fff" font-family="Segoe UI, Arial">AI basics</text>
+            <text x="270" y="136" font-size="16" fill="#fff" font-family="Segoe UI, Arial">Prompt design</text>
+            <text x="270" y="196" font-size="16" fill="#fff" font-family="Segoe UI, Arial">AI in HR practice</text>
+            <text x="270" y="256" font-size="16" fill="#0f4d3a" font-weight="700" font-family="Segoe UI, Arial">Strategy + practical session</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pill">Program Overview</div>
+      <h2>What to expect from this program</h2>
+      <p class="lead">
+        This program is built to help HR professionals use AI confidently, improve quality of work,
+        save time, support better decisions, and create more space for strategic projects.
+      </p>
+
+      <div class="grid-4">
+        <div class="card stat">
+          <strong>Type</strong>
+          <p>Online self-paced learning</p>
+        </div>
+        <div class="card stat">
+          <strong>Duration</strong>
+          <p>Approx. 35 hours</p>
+        </div>
+        <div class="card stat">
+          <strong>Structure</strong>
+          <p>4 courses + capstone + practical session</p>
+        </div>
+        <div class="card stat">
+          <strong>Access</strong>
+          <p>12 months, plus 1 year support from the training organisation</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        This version removes brand-specific sales language and focuses on the learning journey,
+        practical outcomes, and HR relevance.
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pill">Learning Objectives</div>
+      <h2>What participants will learn</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Artificial Intelligence Basics</h3>
+          <p>Understand the fundamentals of using AI efficiently, safely, and securely in HR.</p>
+        </div>
+        <div class="card">
+          <h3>Prompt Design for HR</h3>
+          <p>Learn how to write better prompts so AI tools produce stronger and more useful results.</p>
+        </div>
+        <div class="card">
+          <h3>Artificial Intelligence in Practice</h3>
+          <p>Explore practical AI use cases across HR tasks, workflows, and technologies.</p>
+        </div>
+        <div class="card">
+          <h3>Artificial Intelligence Strategy</h3>
+          <p>Prepare your organisation for AI adoption with clear thinking, responsible practices, and structure.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pill">Who This Is For</div>
+      <h2>The right fit for HR professionals</h2>
+      <p class="lead">
+        This program is for HR professionals and teams who want to boost productivity,
+        future-proof their careers, and build the practical and strategic skills needed
+        to integrate AI across HR processes.
+      </p>
+
+      <div class="grid-3">
+        <div class="card soft">
+          <h3>For HR practitioners</h3>
+          <p>Use AI in day-to-day tasks, communication, analysis, and workflow improvement.</p>
+        </div>
+        <div class="card soft">
+          <h3>For HR managers</h3>
+          <p>Identify valuable use cases, support adoption, and lead smarter implementation.</p>
+        </div>
+        <div class="card soft">
+          <h3>For HR leaders</h3>
+          <p>Build AI readiness, shape strategy, and connect innovation to business value.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pill">Curriculum Structure</div>
+      <h2>Program structure at a glance</h2>
+      <div class="timeline">
+        <div class="timeline-box">
+          <div class="timeline-num">1</div>
+          <h3>Getting Started with AI for HR</h3>
+          <p>3 modules</p>
+        </div>
+        <div class="timeline-box">
+          <div class="timeline-num">2</div>
+          <h3>Mastering Prompt Design for HR</h3>
+          <p>2 modules</p>
+        </div>
+        <div class="timeline-box">
+          <div class="timeline-num">3</div>
+          <h3>Using Gen AI in HR</h3>
+          <p>4 modules</p>
+        </div>
+        <div class="timeline-box">
+          <div class="timeline-num">4</div>
+          <h3>AI Strategy for HR</h3>
+          <p>2 modules</p>
+        </div>
+        <div class="timeline-box">
+          <div class="timeline-num">5</div>
+          <h3>Capstone + Practical Session</h3>
+          <p>Applied project and guided build session</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pill">Detailed Curriculum</div>
+      <h2>A closer look at the modules</h2>
+
+      <div class="course-grid">
+
+        <div class="course">
+          <div class="course-head">
+            <h3>Getting Started with AI for HR</h3>
+            <p>3 modules</p>
+          </div>
+          <div class="course-body">
+            <div class="module">
+              <h4>Understanding AI</h4>
+              <ul>
+                <li>Understand core AI concepts and how AI fits into HR work</li>
+                <li>Build confidence in navigating a fast-changing AI landscape</li>
+              </ul>
+            </div>
+            <div class="module">
+              <h4>Enhancing HR Practices with Gen AI</h4>
+              <ul>
+                <li>Use AI to improve daily HR tasks and productivity</li>
+                <li>Explore how generative AI can support quality and efficiency</li>
+              </ul>
+            </div>
+            <div class="module">
+              <h4>AI in Practice</h4>
+              <ul>
+                <li>Apply AI in real HR scenarios and workflows</li>
+                <li>Start connecting theory with day-to-day HR practice</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="course">
+          <div class="course-head">
+            <h3>Mastering Prompt Design for HR</h3>
+            <p>2 modules</p>
+          </div>
+          <div class="course-body">
+            <div class="module">
+              <h4>Prompt Design Fundamentals</h4>
+              <ul>
+                <li>Learn the basics of writing prompts that produce useful HR outputs</li>
+                <li>Understand how better prompts improve speed, quality, and consistency</li>
+              </ul>
+            </div>
+            <div class="module">
+              <h4>Advanced Prompt Design</h4>
+              <ul>
+                <li>Use stronger prompt structures for more accurate and practical outputs</li>
+                <li>Apply prompting responsibly across different HR use cases</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="course">
+          <div class="course-head">
+            <h3>Using Gen AI in HR</h3>
+            <p>4 modules</p>
+          </div>
+          <div class="course-body">
+            <div class="module">
+              <h4>ChatGPT for HR</h4>
+              <ul>
+                <li>Explore practical ways to use ChatGPT in HR work</li>
+              </ul>
+            </div>
+            <div class="module">
+              <h4>Leveraging Claude for HR</h4>
+              <ul>
+                <li>Understand how Claude can support document-heavy and knowledge tasks</li>
+              </ul>
+            </div>
+            <div class="module">
+              <h4>Enhancing HR Practices with AI Copilot Tools</h4>
+              <ul>
+                <li>Use AI copilots to support productivity and HR workflow improvement</li>
+              </ul>
+            </div>
+            <div class="module">
+              <h4>Emerging AI Trends and Tools for HR</h4>
+              <ul>
+                <li>Stay aware of new tools and practical developments shaping HR</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="course">
+          <div class="course-head">
+            <h3>AI Strategy for HR</h3>
+            <p>2 modules</p>
+          </div>
+          <div class="course-body">
+            <div class="module">
+              <h4>AI Strategy Design</h4>
+              <ul>
+                <li>Identify opportunities for AI solutions in HR</li>
+                <li>Learn how to shape a future-ready AI roadmap</li>
+              </ul>
+            </div>
+            <div class="module">
+              <h4>Making AI Strategy Successful</h4>
+              <ul>
+                <li>Support responsible adoption and build capability across the organisation</li>
+                <li>Focus on business value, readiness, and sustainable implementation</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pill">Added Practical Module</div>
+      <h2>Practical Session: Create your own AI Agent</h2>
+      <div class="grid-2">
+        <div class="card highlight">
+          <h3>Hands-on build session</h3>
+          <p>
+            Participants will work through a practical session focused on creating an AI agent
+            that can work across organisational documents and support real internal knowledge needs.
+          </p>
+          <ul>
+            <li>Understand how to structure organisational content for agent use</li>
+            <li>Learn how agents can answer questions across internal documents</li>
+            <li>Explore practical use in HR, operations, and support environments</li>
+          </ul>
+        </div>
+        <div class="card highlight">
+          <h3>What participants gain</h3>
+          <ul>
+            <li>Hands-on experience in building a practical AI agent</li>
+            <li>Better understanding of how AI agents work with business documents</li>
+            <li>Confidence to start planning similar use cases in their own organisation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pill">Capstone Project</div>
+      <h2>Apply learning in a real business scenario</h2>
+      <p class="lead">
+        The capstone combines theory with practice and gives participants the chance to apply
+        their AI learning to a realistic HR improvement challenge focused on efficiency,
+        employee experience, and business growth.
+      </p>
+      <div class="callout">
+        Completing the capstone strengthens confidence and helps participants demonstrate
+        that they can use AI effectively in a practical HR setting.
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pill">Learning Experience</div>
+      <h2>How the program supports learning</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Real-world activities</h3>
+          <p>Develop practical skills through applied work, examples, and guided exercises.</p>
+        </div>
+        <div class="card">
+          <h3>Self-paced learning</h3>
+          <p>Learn anywhere, anytime, and move through the program at your own pace.</p>
+        </div>
+        <div class="card">
+          <h3>Resources and templates</h3>
+          <p>Use supporting materials, activities, and downloadable learning tools.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pill">Extended Support</div>
+      <h2>One year support from the training organisation</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Ongoing support after training</h3>
+          <p>
+            Participants will receive one year of support from the training organisation to help
+            them continue learning, applying ideas, and staying updated as AI develops.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Support may include</h3>
+          <ul>
+            <li>Guidance on new changes and developments in AI for HR</li>
+            <li>Updates on new tools and inventions relevant to HR use</li>
+            <li>Continued direction as participants begin applying what they learned</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      Artificial Intelligence for HR &#8211; Recreated Syllabus
+    </div>
+  </div>
+
+<div style="all:initial;display:block;background:#2a1747;color:#e9ddf7;font-family:Inter,Arial,Helvetica,sans-serif;font-size:13px;text-align:center;padding:18px">
+&copy; The British School of Outdoor Education (BSOE) &middot; <a href="/bsoedu-site/privacy-policy/" style="color:#e9ddf7">Privacy</a> &middot; <a href="/bsoedu-site/hr-resources/" style="color:#e9ddf7">AI for HR library</a></div>
+</body>
+</html>

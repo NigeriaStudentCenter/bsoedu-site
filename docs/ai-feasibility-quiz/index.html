@@ -1,4 +1,404 @@
-<!doctype html><html lang="en-GB"><head>
-  <meta name="robots" content="noindex"><meta charset="utf-8"><title>Moved | BSOE</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="https://bsoedu.org/hr-professionals/"><meta http-equiv="refresh" content="0; url=/bsoedu-site/hr-professionals/">
-</head><body><p>This page has moved to <a href="/bsoedu-site/hr-professionals/">https://bsoedu.org/hr-professionals/</a>.</p></body></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Feasibility Quiz | BSOE</title>
+<meta name="description" content="Step 2: Defining What Is Required to Address These Problems Sarah wants the team to break down the technical, operational, time, legal, and cultural">
+<link rel="canonical" href="https://bsoedu.org/ai-feasibility-quiz/">
+<link rel="icon" href="/bsoedu-site/assets/favicon.png">
+<style>
+    :root{
+      --green:#0f4d3c;
+      --green2:#1c6b55;
+      --mint:#eaf3ee;
+      --cream:#fbfaf5;
+      --line:#d8e4dc;
+      --text:#1f2a24;
+      --muted:#5f6d66;
+      --white:#ffffff;
+      --good:#1f7a45;
+      --bad:#b42318;
+      --warn:#9a6700;
+      --shadow:0 10px 28px rgba(0,0,0,.08);
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,#f3f7f4 0%, #edf4f0 100%);
+      color:var(--text);
+      line-height:1.6;
+    }
+    .wrap{
+      max-width:980px;
+      margin:0 auto;
+      padding:28px 18px 48px;
+    }
+    .hero{
+      background:linear-gradient(135deg,var(--green),var(--green2));
+      color:#fff;
+      border-radius:26px;
+      padding:34px 28px;
+      box-shadow:var(--shadow);
+      margin-bottom:22px;
+    }
+    .hero h1{
+      margin:0 0 10px;
+      font-size:2rem;
+      line-height:1.15;
+    }
+    .hero p{
+      margin:0;
+      color:rgba(255,255,255,.93);
+      max-width:860px;
+    }
+    .card{
+      background:var(--cream);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:24px 22px;
+      margin-bottom:18px;
+    }
+    .kicker{
+      display:inline-block;
+      background:var(--mint);
+      color:var(--green);
+      border-radius:999px;
+      padding:8px 12px;
+      font-size:.9rem;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+    h2{
+      margin:0 0 10px;
+      color:var(--green);
+      font-size:1.4rem;
+    }
+    p{margin:0 0 14px}
+    .question{
+      background:var(--white);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+      margin-top:14px;
+    }
+    .option{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px 14px;
+      margin:12px 0;
+      transition:background .15s ease,border-color .15s ease;
+    }
+    .option label{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .option input{
+      margin-top:4px;
+      transform:scale(1.15);
+      accent-color:var(--green);
+      flex:0 0 auto;
+    }
+    .option.correct{
+      border-color:#b7dec5;
+      background:#f1fbf4;
+    }
+    .option.incorrect{
+      border-color:#efc0b9;
+      background:#fff5f3;
+    }
+    .option.missed{
+      border-color:#f2d48a;
+      background:#fff9ea;
+    }
+    .explain{
+      margin:10px 0 0 34px;
+      padding:10px 12px;
+      border-radius:12px;
+      font-size:.95rem;
+      display:none;
+    }
+    .explain.show{display:block}
+    .explain.good{background:#ebf7ef;color:var(--good)}
+    .explain.bad{background:#fff1ef;color:var(--bad)}
+    .explain.warn{background:#fff7e6;color:var(--warn)}
+    .toolbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      margin-top:18px;
+    }
+    .buttons{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    button{
+      border:none;
+      border-radius:999px;
+      padding:11px 16px;
+      font-size:.95rem;
+      cursor:pointer;
+      box-shadow:0 4px 12px rgba(0,0,0,.08);
+    }
+    .primary{background:var(--green);color:#fff}
+    .secondary{background:#fff;color:var(--green);border:1px solid var(--line)}
+    .ghost{background:var(--mint);color:var(--green)}
+    .score{
+      background:var(--mint);
+      color:var(--green);
+      border-radius:999px;
+      padding:8px 12px;
+      font-weight:700;
+    }
+    .result{
+      display:none;
+      margin-top:16px;
+      border-radius:16px;
+      padding:14px 16px;
+      font-weight:700;
+    }
+    .result.show{display:block}
+    .result.good{
+      background:#ebf7ef;
+      border:1px solid #cfe8d7;
+      color:var(--good);
+    }
+    .result.bad{
+      background:#fff1ef;
+      border:1px solid #f0d0cb;
+      color:var(--bad);
+    }
+    .answer-box{
+      margin-top:18px;
+      background:var(--mint);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+      display:none;
+    }
+    .answer-box.show{display:block}
+    .answer-box h3{
+      margin:0 0 8px;
+      color:var(--green);
+    }
+    .answer-box ul{
+      margin:8px 0 0 18px;
+      padding:0;
+    }
+    .answer-box li{margin:0 0 8px}
+    @media (max-width: 700px){
+      .hero h1{font-size:1.7rem}
+      .toolbar{align-items:flex-start}
+    }
+  </style>
+
+<style>.bsoe-tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media (max-width:700px){body *{min-width:0}.cover,.section{max-width:100%;box-sizing:border-box}.page{box-sizing:border-box}}</style>
+</head>
+<body>
+<div class="bsoe-libbar" style="all:initial;display:block;background:#2a1747;font-family:Inter,Arial,Helvetica,sans-serif;position:relative;z-index:50">
+<div style="max-width:1200px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between">
+<a href="/bsoedu-site/" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:16px"><img src="/bsoedu-site/assets/logo-256.png" alt="" width="30" height="30" style="border-radius:50%;background:#fff">BSOE</a>
+<span style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px">
+<a href="/bsoedu-site/hr-resources/" style="all:unset;cursor:pointer;color:#f3e8ff">&larr; AI for HR library</a>
+<a href="/bsoedu-site/hr-professionals/" style="all:unset;cursor:pointer;color:#f3e8ff">AI for HR programmes</a>
+<a href="/bsoedu-site/contact/?for=HR" style="all:unset;cursor:pointer;background:linear-gradient(135deg,#c9a24a,#ecd9a3);color:#2a1747;font-weight:700;padding:8px 14px;border-radius:999px">Book a free call</a></span></div></div>
+
+<div class="wrap">
+    <section class="hero">
+      <h1>Step 2: Defining What Is Required to Address These Problems</h1>
+      <p>
+        Sarah wants the team to break down the technical, operational, time, legal, and cultural
+        feasibility of using AI to automate candidate screening at BrightPath Care.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="kicker">Select all that apply</div>
+      <h2>Which questions should the team ask to decide whether this AI idea is feasible?</h2>
+      <p>
+        Choose all the options that help the team judge whether AI-supported candidate screening is
+        practical, responsible, and realistic to implement.
+      </p>
+
+      <div class="question" id="quiz">
+        <div class="option" data-correct="true" id="optA">
+          <label>
+            <input type="checkbox" value="A" />
+            <span><strong>A.</strong> Does the company have a modern ATS or HRIS system that can support AI integrations?</span>
+          </label>
+          <div class="explain" id="expA">
+            This is correct because the team needs to know whether existing systems can support the AI tool properly.
+          </div>
+        </div>
+
+        <div class="option" data-correct="false" id="optB">
+          <label>
+            <input type="checkbox" value="B" />
+            <span><strong>B.</strong> Is it possible to implement the AI without any input or oversight from the HR team?</span>
+          </label>
+          <div class="explain" id="expB">
+            This is not correct because HR oversight is still needed to check fairness, quality, and hiring decisions.
+          </div>
+        </div>
+
+        <div class="option" data-correct="true" id="optC">
+          <label>
+            <input type="checkbox" value="C" />
+            <span><strong>C.</strong> Can the AI solution be easily embedded in the recruiter’s daily tasks without excessive training?</span>
+          </label>
+          <div class="explain" id="expC">
+            This is correct because the tool must fit real daily work and should not create unnecessary disruption.
+          </div>
+        </div>
+
+        <div class="option" data-correct="true" id="optD">
+          <label>
+            <input type="checkbox" value="D" />
+            <span><strong>D.</strong> Are there clear policies on how candidate data is stored, processed, and retained?</span>
+          </label>
+          <div class="explain" id="expD">
+            This is correct because candidate data is sensitive and the organization must handle it legally and responsibly.
+          </div>
+        </div>
+
+        <div class="option" data-correct="false" id="optE">
+          <label>
+            <input type="checkbox" value="E" />
+            <span><strong>E.</strong> Can the AI guarantee that every candidate selected will be a perfect fit?</span>
+          </label>
+          <div class="explain" id="expE">
+            This is not correct because AI can support screening, but it cannot guarantee perfect hiring decisions.
+          </div>
+        </div>
+
+        <div class="option" data-correct="true" id="optF">
+          <label>
+            <input type="checkbox" value="F" />
+            <span><strong>F.</strong> Is there a clear plan for onboarding and educating users about AI’s role in hiring?</span>
+          </label>
+          <div class="explain" id="expF">
+            This is correct because training and communication help users understand the tool and use it properly.
+          </div>
+        </div>
+
+        <div class="option" data-correct="false" id="optG">
+          <label>
+            <input type="checkbox" value="G" />
+            <span><strong>G.</strong> Will the AI completely replace all recruiters in the hiring process?</span>
+          </label>
+          <div class="explain" id="expG">
+            This is not correct because AI should support recruiters, not fully replace them.
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="buttons">
+          <button class="primary" id="checkBtn">Check Answer</button>
+          <button class="secondary" id="resetBtn">Reset</button>
+          <button class="ghost" id="showBtn">Show Correct Answers</button>
+        </div>
+        <div class="score" id="scoreBox">Score: 0 / 4</div>
+      </div>
+
+      <div class="result" id="resultBox"></div>
+
+      <div class="answer-box" id="answerBox">
+        <h3>Correct Answers</h3>
+        <p><strong>A, C, D, and F</strong></p>
+        <ul>
+          <li><strong>A</strong> checks technical readiness.</li>
+          <li><strong>C</strong> checks whether the tool fits daily work.</li>
+          <li><strong>D</strong> checks legal and data protection readiness.</li>
+          <li><strong>F</strong> checks whether people will be trained and supported.</li>
+        </ul>
+        <p>
+          These are the strongest feasibility questions because they focus on systems, workflow,
+          data protection, and user adoption.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const options = Array.from(document.querySelectorAll('.option'));
+    const scoreBox = document.getElementById('scoreBox');
+    const resultBox = document.getElementById('resultBox');
+    const answerBox = document.getElementById('answerBox');
+
+    function resetQuiz() {
+      options.forEach(option => {
+        option.classList.remove('correct', 'incorrect', 'missed');
+        option.querySelector('input').checked = false;
+        const exp = option.querySelector('.explain');
+        exp.classList.remove('show', 'good', 'bad', 'warn');
+      });
+      scoreBox.textContent = 'Score: 0 / 4';
+      resultBox.className = 'result';
+      resultBox.textContent = '';
+      answerBox.classList.remove('show');
+    }
+
+    function checkQuiz(showAnswers = false) {
+      let score = 0;
+
+      options.forEach(option => {
+        option.classList.remove('correct', 'incorrect', 'missed');
+        const checkbox = option.querySelector('input');
+        const isCorrect = option.dataset.correct === 'true';
+        const picked = checkbox.checked;
+        const exp = option.querySelector('.explain');
+        exp.classList.remove('show', 'good', 'bad', 'warn');
+
+        if (isCorrect && picked) {
+          score += 1;
+          option.classList.add('correct');
+          exp.classList.add('show', 'good');
+        } else if (!isCorrect && picked) {
+          option.classList.add('incorrect');
+          exp.classList.add('show', 'bad');
+        } else if (isCorrect && !picked && showAnswers) {
+          option.classList.add('missed');
+          exp.classList.add('show', 'warn');
+          checkbox.checked = true;
+        }
+      });
+
+      scoreBox.textContent = `Score: ${score} / 4`;
+      resultBox.classList.add('show');
+
+      if (score === 4) {
+        resultBox.classList.remove('bad');
+        resultBox.classList.add('good');
+        resultBox.textContent = 'Excellent — you selected all the correct feasibility questions.';
+      } else {
+        resultBox.classList.remove('good');
+        resultBox.classList.add('bad');
+        resultBox.textContent = 'Not quite yet. Review the feedback and focus on systems, workflow, data protection, and user onboarding.';
+      }
+
+      if (showAnswers) {
+        answerBox.classList.add('show');
+      }
+    }
+
+    document.getElementById('checkBtn').addEventListener('click', () => checkQuiz(false));
+    document.getElementById('resetBtn').addEventListener('click', resetQuiz);
+    document.getElementById('showBtn').addEventListener('click', () => checkQuiz(true));
+  </script>
+
+<div style="all:initial;display:block;background:#2a1747;color:#e9ddf7;font-family:Inter,Arial,Helvetica,sans-serif;font-size:13px;text-align:center;padding:18px">
+&copy; The British School of Outdoor Education (BSOE) &middot; <a href="/bsoedu-site/privacy-policy/" style="color:#e9ddf7">Privacy</a> &middot; <a href="/bsoedu-site/hr-resources/" style="color:#e9ddf7">AI for HR library</a></div>
+</body>
+</html>

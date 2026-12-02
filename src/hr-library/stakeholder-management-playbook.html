@@ -1,0 +1,817 @@
+<!--
+path: /stakeholder-management-playbook/
+title: Stakeholder Management Playbook
+description: Stakeholder Management Playbook A practical guide to help you identify the right stakeholders, understand their influence, and build a communication plan
+modified: 2026-03-21
+-->
+<style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e8eee8;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #17312b;
+      line-height: 1.6;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 14px 42px;
+      box-sizing: border-box;
+    }
+
+    .cover {
+      background: #123f35;
+      border-radius: 26px;
+      padding: 50px 34px 38px;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .cover h1 {
+      margin: 0 0 14px;
+      font-size: 56px;
+      line-height: 1.05;
+      font-weight: 900;
+      color: #f2d14c;
+    }
+
+    .cover p {
+      margin: 0;
+      max-width: 800px;
+      font-size: 21px;
+      color: #ffffff;
+    }
+
+    .hero-grid,
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+      overflow: hidden;
+      margin-top: 18px;
+    }
+
+    .hero-card,
+    .box,
+    .step-box {
+      box-sizing: border-box;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .hero-card {
+      width: 31.3%;
+      float: left;
+      margin-right: 3.05%;
+      background: #1d5648;
+      min-height: 150px;
+    }
+
+    .hero-card:last-child {
+      margin-right: 0;
+    }
+
+    .hero-card h3 {
+      margin: 0 0 8px;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .hero-card p {
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .section {
+      background: #f8f7f1;
+      border-radius: 22px;
+      padding: 28px 26px;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+    }
+
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: 34px;
+      line-height: 1.18;
+      color: #123f35;
+      font-weight: 800;
+    }
+
+    .section h3 {
+      margin: 0 0 10px;
+      font-size: 23px;
+      line-height: 1.25;
+      color: #123f35;
+      font-weight: 800;
+    }
+
+    .section p,
+    .section li {
+      font-size: 18px;
+      color: #17312b;
+    }
+
+    .section ul,
+    .box ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .section li,
+    .box li {
+      margin-bottom: 10px;
+    }
+
+    .box {
+      background: #ffffff;
+      border: 1px solid #d8ddd7;
+      margin-bottom: 14px;
+    }
+
+    .box.dark {
+      background: #1d5648;
+      border: none;
+    }
+
+    .box.dark h3,
+    .box.dark p,
+    .box.dark li,
+    .box.dark strong {
+      color: #ffffff;
+    }
+
+    .box.note {
+      background: #e5efe7;
+      border-left: 6px solid #123f35;
+    }
+
+    .box.warn {
+      background: #fff7dd;
+      border-left: 6px solid #d6a800;
+    }
+
+    .col-2 {
+      width: 48.7%;
+      float: left;
+      margin-right: 2.6%;
+    }
+
+    .col-2:nth-child(2n) {
+      margin-right: 0;
+    }
+
+    .col-3 {
+      width: 31.3%;
+      float: left;
+      margin-right: 3.05%;
+    }
+
+    .col-3:nth-child(3n) {
+      margin-right: 0;
+    }
+
+    .col-4 {
+      width: 23.2%;
+      float: left;
+      margin-right: 2.4%;
+    }
+
+    .col-4:nth-child(4n) {
+      margin-right: 0;
+    }
+
+    .step-box {
+      background: #ffffff;
+      border: 1px solid #d8ddd7;
+      min-height: 200px;
+    }
+
+    .step-num {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      text-align: center;
+      border-radius: 999px;
+      background: #123f35;
+      color: #ffffff;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #e5efe7;
+      color: #123f35;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      padding: 14px 12px;
+      border-bottom: 1px solid #d8ddd7;
+      font-size: 16px;
+    }
+
+    th {
+      background: #123f35;
+      color: #ffffff;
+      font-size: 16px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .matrix-grid {
+      overflow: hidden;
+      margin-top: 16px;
+    }
+
+    .matrix-box {
+      width: 48.7%;
+      float: left;
+      margin-right: 2.6%;
+      background: #ffffff;
+      border: 1px solid #d8ddd7;
+      border-radius: 18px;
+      padding: 18px;
+      box-sizing: border-box;
+      margin-bottom: 14px;
+      min-height: 170px;
+    }
+
+    .matrix-box:nth-child(2n) {
+      margin-right: 0;
+    }
+
+    .matrix-box h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .summary-list {
+      background: #ffffff;
+      border: 1px solid #d8ddd7;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #123f35;
+      font-size: 15px;
+      padding-top: 8px;
+    }
+
+    @media screen and (max-width: 980px) {
+      .hero-card,
+      .col-2,
+      .col-3,
+      .col-4,
+      .matrix-box {
+        width: 100%;
+        float: none;
+        margin-right: 0;
+      }
+
+      .cover h1 {
+        font-size: 42px;
+      }
+
+      .cover p,
+      .section p,
+      .section li,
+      th,
+      td {
+        font-size: 16px;
+      }
+    }
+  </style>
+<!--BODY-->
+<div class="page">
+
+    <div class="cover">
+      <h1>Stakeholder Management Playbook</h1>
+      <p>
+        A practical guide to help you identify the right stakeholders, understand their influence,
+        and build a communication plan that improves project success.
+      </p>
+
+      <div class="hero-grid">
+        <div class="hero-card">
+          <h3>Part 1</h3>
+          <p>Conduct a stakeholder analysis so you know who matters most and why.</p>
+        </div>
+        <div class="hero-card">
+          <h3>Part 2</h3>
+          <p>Create a communication plan tailored to each stakeholder’s goals and style.</p>
+        </div>
+        <div class="hero-card">
+          <h3>Main message</h3>
+          <p>Projects succeed more easily when you understand people’s power, interest, attitude, and preferred way of working.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Introduction</h2>
+      <div class="grid-2">
+        <div class="box col-2">
+          <h3>Why stakeholder management matters</h3>
+          <p>
+            Stakeholder management helps you use people’s input to shape your project, win support,
+            secure resources, and anticipate reactions as the project develops.
+          </p>
+          <p>
+            Whether you are changing an HR process, rolling out a new system, or leading a transformation,
+            support from the right people can make or break the work.
+          </p>
+        </div>
+        <div class="box col-2">
+          <h3>What this playbook covers</h3>
+          <ul>
+            <li>How to identify stakeholders</li>
+            <li>How to sort them into useful categories</li>
+            <li>How to assess power, interest, and attitude</li>
+            <li>How to build a communication plan for each stakeholder</li>
+          </ul>
+          <span class="pill">Two-part playbook</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Part 1. Stakeholder analysis</h2>
+      <div class="grid-3">
+        <div class="step-box col-3">
+          <div class="step-num">1</div>
+          <h3>Identify stakeholders</h3>
+          <p>List everyone affected by your project, directly or indirectly.</p>
+        </div>
+        <div class="step-box col-3">
+          <div class="step-num">2</div>
+          <h3>Categorize stakeholders</h3>
+          <p>Separate them into primary, secondary, and key stakeholders.</p>
+        </div>
+        <div class="step-box col-3">
+          <div class="step-num">3</div>
+          <h3>Qualify stakeholders</h3>
+          <p>Assess their power, interest, and attitude toward the project.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Step 1. Identifying stakeholders</h2>
+      <div class="grid-2">
+        <div class="box col-2">
+          <h3>Ask these questions</h3>
+          <ul>
+            <li>Who is affected by the project?</li>
+            <li>Who benefits if it succeeds?</li>
+            <li>Who may feel the impact if it fails?</li>
+            <li>Who can influence the outcome?</li>
+          </ul>
+        </div>
+        <div class="box note col-2">
+          <h3>Helpful tip</h3>
+          <p>
+            Even when a stakeholder is an institution or group, you will usually work with real people.
+            Mapping individuals, not just departments, helps you manage relationships better.
+          </p>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Examples of project stakeholders</h3>
+        <ul>
+          <li>Your manager</li>
+          <li>Candidates</li>
+          <li>Senior leadership</li>
+          <li>Stockholders</li>
+          <li>Internal and external communities</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Step 2. Categorizing stakeholders</h2>
+      <div class="grid-3">
+        <div class="box col-3">
+          <h3>Secondary stakeholders</h3>
+          <p>These people are affected indirectly or have an indirect impact on the project.</p>
+        </div>
+        <div class="box col-3">
+          <h3>Primary stakeholders</h3>
+          <p>These people are most directly affected by the project or influence it most directly.</p>
+        </div>
+        <div class="box col-3">
+          <h3>Key stakeholders</h3>
+          <p>These are the most influential people and decision-makers across the stakeholder groups.</p>
+        </div>
+      </div>
+
+      <div class="box warn">
+        <h3>What to understand about each stakeholder</h3>
+        <ul>
+          <li>Their interests</li>
+          <li>How likely they are to influence your project</li>
+          <li>How much power they have</li>
+          <li>Their attitude toward the project</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>Example stakeholder map</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Primary stakeholders</th>
+              <th>Secondary stakeholders</th>
+              <th>Key stakeholders</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Remote employees</td>
+              <td>Remote employees’ managers</td>
+              <td>HR director</td>
+            </tr>
+            <tr>
+              <td>HR agency specialized in virtual team building</td>
+              <td>HR team</td>
+              <td>Procurement manager</td>
+            </tr>
+            <tr>
+              <td>Employee engagement specialists</td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+        <span class="pill">Quick map works well when time is limited</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Step 3. Qualifying stakeholders</h2>
+      <div class="grid-3">
+        <div class="box col-3">
+          <h3>Power</h3>
+          <p>The degree to which a stakeholder can influence your project and the decisions linked to it.</p>
+        </div>
+        <div class="box col-3">
+          <h3>Interest</h3>
+          <p>How much the stakeholder stands to gain or lose if the project succeeds or fails.</p>
+        </div>
+        <div class="box col-3">
+          <h3>Attitude</h3>
+          <p>Whether the stakeholder feels positive, negative, or neutral toward the project.</p>
+        </div>
+      </div>
+
+      <div class="box note">
+        <h3>Why this matters</h3>
+        <p>
+          Combining power, interest, and attitude helps you decide how to engage each stakeholder
+          and what type of communication they need.
+        </p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Mendelow’s Matrix</h2>
+      <p>
+        Mendelow’s Matrix is a quick way to sort stakeholders by power and interest.
+        It helps you decide how much attention each person needs.
+      </p>
+
+      <div class="matrix-grid">
+        <div class="matrix-box">
+          <h3>Low power, low interest</h3>
+          <p><strong>Monitor</strong></p>
+          <p>These stakeholders need the least attention, but you should still keep them in mind as the project evolves.</p>
+        </div>
+        <div class="matrix-box">
+          <h3>Low power, high interest</h3>
+          <p><strong>Keep informed</strong></p>
+          <p>They may not control the project, but they care about the outcome and should receive updates.</p>
+        </div>
+        <div class="matrix-box">
+          <h3>High power, low interest</h3>
+          <p><strong>Keep satisfied</strong></p>
+          <p>These stakeholders have influence, so you need to keep them satisfied without overwhelming them.</p>
+        </div>
+        <div class="matrix-box">
+          <h3>High power, high interest</h3>
+          <p><strong>Actively engage</strong></p>
+          <p>These are your key stakeholders. Bring them in early and keep them involved.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Mendelow’s Matrix: key shortcoming</h2>
+      <div class="grid-2">
+        <div class="box col-2">
+          <h3>What it misses</h3>
+          <p>
+            Mendelow’s Matrix simplifies reality because it does not show stakeholder attitude.
+            Two stakeholders with the same power and interest may need very different handling if one supports the project and the other resists it.
+          </p>
+        </div>
+        <div class="box warn col-2">
+          <h3>Practical tip</h3>
+          <p>
+            Watch for stakeholders whose power or interest rises over time.
+            Update your approach as the project changes.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Murray-Webster and Simon’s 3D grid</h2>
+      <p>
+        This model adds <strong>attitude</strong> to the usual power and interest view, giving you a fuller picture.
+        It helps you personalize your communication and engagement plan.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Stakeholder type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tripwire</td>
+            <td>Low power, low interest, low attitude</td>
+          </tr>
+          <tr>
+            <td>Acquaintance</td>
+            <td>Low power, low interest, high attitude</td>
+          </tr>
+          <tr>
+            <td>Irritant</td>
+            <td>Low power, high interest, low attitude</td>
+          </tr>
+          <tr>
+            <td>Friend</td>
+            <td>Low power, high interest, high attitude</td>
+          </tr>
+          <tr>
+            <td>Time bomb</td>
+            <td>High power, low interest, low attitude</td>
+          </tr>
+          <tr>
+            <td>Sleeping giant</td>
+            <td>High power, low interest, high attitude</td>
+          </tr>
+          <tr>
+            <td>Saboteur</td>
+            <td>High power, high interest, low attitude</td>
+          </tr>
+          <tr>
+            <td>Savior</td>
+            <td>High power, high interest, high attitude</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="box note">
+        <h3>How to use the 3D grid</h3>
+        <ul>
+          <li>Start by mapping stakeholders on the power/interest matrix.</li>
+          <li>Then rate their attitude as negative, neutral, or positive.</li>
+          <li>You can also use a five-point scale if you need more detail.</li>
+          <li>Tailor your action for each stakeholder based on all three factors together.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Part 2. Communication plan</h2>
+      <div class="grid-2">
+        <div class="box dark col-2">
+          <h3>Why build a communication plan?</h3>
+          <p>
+            Your communication plan should build on your stakeholder analysis.
+            The better you understand each stakeholder’s role and perspective,
+            the easier it is to communicate and influence effectively.
+          </p>
+        </div>
+        <div class="box col-2">
+          <h3>Three steps</h3>
+          <ul>
+            <li>Define stakeholder objectives</li>
+            <li>Define your own objectives for each stakeholder</li>
+            <li>Define communication style preferences and action steps</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Communication plan: Step 1. Define stakeholder objectives</h2>
+      <div class="grid-2">
+        <div class="box col-2">
+          <h3>Why objectives matter</h3>
+          <p>
+            Stakeholders may not always say exactly what they want.
+            Understanding both visible and hidden objectives helps you see what motivates them.
+          </p>
+        </div>
+        <div class="box note col-2">
+          <h3>Hidden objectives</h3>
+          <p>
+            With empathy and a clear understanding of a stakeholder’s role, you can often identify goals they may not say out loud.
+          </p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Stakeholder</th>
+            <th>Power/interest</th>
+            <th>Attitude</th>
+            <th>Objectives</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>VP of HR Americas</td>
+            <td>High/high</td>
+            <td>+</td>
+            <td>Interested in data-driven methods; use the project as a stepping stone</td>
+          </tr>
+          <tr>
+            <td>CHRO</td>
+            <td>Medium/medium</td>
+            <td>0</td>
+            <td>Gain more influence; maintain current role</td>
+          </tr>
+          <tr>
+            <td>HRBP</td>
+            <td>Medium/medium</td>
+            <td>0</td>
+            <td>Keep up to date with essential details; improve position with managers</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>Communication plan: Step 2. Define your objectives per stakeholder</h2>
+      <p>
+        Mapping your own objectives next to stakeholder objectives makes your communication more specific,
+        more intentional, and more outcome-focused.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Stakeholder</th>
+            <th>Objectives</th>
+            <th>My objectives</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>VP of HR Americas</td>
+            <td>Interested in data-driven methods; use the project as a stepping stone</td>
+            <td>Gain support in using new data-driven methods</td>
+          </tr>
+          <tr>
+            <td>CHRO</td>
+            <td>Gain more influence; maintain current role</td>
+            <td>Gain board buy-in and approval; increase project credibility</td>
+          </tr>
+          <tr>
+            <td>HRBP</td>
+            <td>Keep up to date with essential details; improve position with managers</td>
+            <td>Influence specific departments; support the implementation phase</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="box warn">
+        <h3>Tip</h3>
+        <p>
+          Both your objectives and your stakeholders’ objectives can change as the project develops,
+          so review and update this part regularly.
+        </p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Communication plan: Step 3. Define communication style preferences</h2>
+      <div class="grid-2">
+        <div class="box col-2">
+          <h3>Common communication preferences</h3>
+          <ul>
+            <li>Face-to-face or virtual</li>
+            <li>Formal or informal</li>
+            <li>Detailed or brief</li>
+            <li>Planned or ad hoc</li>
+          </ul>
+        </div>
+        <div class="box col-2">
+          <h3>How to find out</h3>
+          <p>
+            If you have worked with a stakeholder before, you may already know their style.
+            If not, ask them directly or ask someone who has worked with them.
+          </p>
+          <p>
+            This saves time and helps you build a stronger working relationship.
+          </p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Stakeholder</th>
+            <th>Communication style</th>
+            <th>Action steps</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>VP of HR Americas</td>
+            <td>Prefers informal communication; enjoys face-to-face communication, especially over lunch or dinner</td>
+            <td>Call at least twice a month; plan a face-to-face meeting at least four times per year, preferably over dinner when possible</td>
+          </tr>
+          <tr>
+            <td>CHRO</td>
+            <td>Prefers brief written reports with key findings; wants formal information that can be forwarded to the CEO</td>
+            <td>Send a monthly written report on project progress and learning points; keep them updated on business impact</td>
+          </tr>
+          <tr>
+            <td>HRBP</td>
+            <td>Values personal touch and soft skills over hard data</td>
+            <td>Plan at least three meetings before year’s end; find a way to actively engage them later in the project</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="box note">
+        <h3>Extra detail can help</h3>
+        <p>
+          For a stronger communication plan, also consider the stakeholder’s interests,
+          behavior style, and experience with similar projects.
+        </p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Executive summary</h2>
+      <div class="grid-2">
+        <div class="summary-list col-2">
+          <h3>1. Stakeholder analysis</h3>
+          <ul>
+            <li>Create a full stakeholder list</li>
+            <li>Prioritize and sort into secondary, primary, and key stakeholders</li>
+            <li>Assess power, interest, and attitude</li>
+            <li>Use a model like Mendelow’s Matrix or the 3D grid</li>
+          </ul>
+        </div>
+        <div class="summary-list col-2">
+          <h3>2. Communication plan</h3>
+          <ul>
+            <li>Clarify stakeholder objectives</li>
+            <li>Map your own objectives beside theirs</li>
+            <li>Understand communication preferences</li>
+            <li>Create tailored action steps for each stakeholder</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+   
+    </div>
+
+  </div>

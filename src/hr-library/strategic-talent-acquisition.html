@@ -1,0 +1,572 @@
+<!--
+path: /strategic-talent-acquisition/
+title: Strategic Talent Acquisition
+description: Program Syllabus Strategic Talent Acquisition Certificate Program Learn how to attract the right people, improve the candidate experience, build a
+modified: 2026-03-15
+-->
+<style>
+    :root {
+      --green-900:#103a2f;
+      --green-800:#174c3c;
+      --green-700:#23614d;
+      --green-100:#e6f1eb;
+      --cream:#f8f6ef;
+      --cream-2:#fcfbf7;
+      --white:#ffffff;
+      --ink:#1f2a24;
+      --muted:#5c6a62;
+      --line:#dbe4dd;
+      --page-shadow:0 22px 48px rgba(0,0,0,0.18);
+      --card-shadow:0 12px 28px rgba(16,58,47,0.08);
+    }
+
+    * { box-sizing:border-box; }
+
+    body {
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--ink);
+      line-height:1.6;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.08) 0, rgba(255,255,255,0) 28%),
+        linear-gradient(135deg, #0f352a 0%, #174c3c 45%, #265f4d 100%);
+    }
+
+    .shell {
+      padding:28px 14px 40px;
+    }
+
+    .page {
+      max-width:1020px;
+      margin:0 auto;
+      border-radius:24px;
+      overflow:hidden;
+      background:var(--cream);
+      box-shadow:var(--page-shadow);
+      border:1px solid rgba(255,255,255,0.12);
+    }
+
+    .hero {
+      position:relative;
+      overflow:hidden;
+      padding:58px 48px 42px;
+      background:linear-gradient(135deg, #103a2f 0%, #174c3c 48%, #2f705b 100%);
+    }
+
+    .hero::before,
+    .hero::after {
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      background:rgba(255,255,255,0.08);
+      z-index:0;
+    }
+
+    .hero::before {
+      width:270px;
+      height:270px;
+      top:-90px;
+      right:-70px;
+    }
+
+    .hero::after {
+      width:210px;
+      height:210px;
+      left:-55px;
+      bottom:-90px;
+    }
+
+    .hero-grid {
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns:1.25fr 0.75fr;
+      gap:26px;
+      align-items:end;
+    }
+
+    .eyebrow {
+      display:inline-block;
+      margin-bottom:16px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.12);
+      color:#ecfaf4;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    h1 {
+      margin:0 0 14px;
+      font-size:46px;
+      line-height:1.05;
+      font-weight:800;
+      color:#ffffff !important;
+      text-shadow:0 1px 0 rgba(0,0,0,0.08);
+    }
+
+    .hero p {
+      margin:0;
+      max-width:670px;
+      font-size:18px;
+      color:#f5fffb;
+    }
+
+    .hero-panel {
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.16);
+      border-radius:20px;
+      padding:20px;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .hero-panel h3 {
+      margin:0 0 10px;
+      font-size:17px;
+      color:#ffffff;
+    }
+
+    .hero-panel ul {
+      margin:0;
+      padding-left:18px;
+      color:#eef9f4;
+      font-size:15px;
+    }
+
+    .content {
+      padding:34px 42px 42px;
+      background:linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
+    }
+
+    .stats,
+    .grid-2,
+    .grid-3,
+    .outcome-grid {
+      display:grid;
+      gap:18px;
+    }
+
+    .stats {
+      grid-template-columns:repeat(5, minmax(0,1fr));
+      margin-bottom:28px;
+    }
+
+    .grid-2,
+    .outcome-grid {
+      grid-template-columns:repeat(2, minmax(0,1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns:repeat(3, minmax(0,1fr));
+    }
+
+    .stat,
+    .card,
+    .feature,
+    .module,
+    .callout {
+      background:#ffffff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      box-shadow:var(--card-shadow);
+    }
+
+    .stat {
+      padding:18px 14px;
+      text-align:center;
+      background:linear-gradient(180deg, #ffffff 0%, #f7fbf8 100%);
+    }
+
+    .stat strong {
+      display:block;
+      margin-bottom:8px;
+      font-size:28px;
+      line-height:1;
+      color:var(--green-800);
+    }
+
+    .stat span {
+      display:block;
+      font-size:12px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:0.8px;
+      color:var(--muted);
+    }
+
+    .card,
+    .feature,
+    .callout {
+      padding:22px;
+    }
+
+    .kicker {
+      display:inline-block;
+      margin-bottom:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      background:var(--green-100);
+      color:var(--green-800);
+      font-size:12px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:0.8px;
+    }
+
+    .section-title {
+      margin:34px 0 12px;
+      font-size:32px;
+      line-height:1.12;
+      color:var(--green-800);
+    }
+
+    .section-text {
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:16px;
+    }
+
+    .card h3,
+    .feature h3,
+    .callout h3,
+    .module h3 {
+      margin:0 0 10px;
+      font-size:22px;
+      line-height:1.2;
+      color:var(--green-800);
+    }
+
+    p { margin:0; font-size:16px; }
+    ul { margin:0; padding-left:20px; }
+    li { margin:0 0 8px; font-size:15px; }
+
+    .modules {
+      display:grid;
+      gap:18px;
+      margin-top:20px;
+    }
+
+    .module {
+      position:relative;
+      overflow:hidden;
+      padding:24px;
+      background:linear-gradient(180deg, #ffffff 0%, #fafdfb 100%);
+    }
+
+    .module::after {
+      content:"";
+      position:absolute;
+      right:-30px;
+      bottom:-30px;
+      width:140px;
+      height:140px;
+      border-radius:28px;
+      background:radial-gradient(circle, rgba(23,76,60,0.09) 0%, rgba(23,76,60,0.02) 65%, transparent 70%);
+      pointer-events:none;
+    }
+
+    .module-top {
+      display:grid;
+      grid-template-columns:180px 1fr;
+      gap:20px;
+      align-items:start;
+    }
+
+    .module-badge {
+      display:inline-block;
+      padding:10px 14px;
+      border-radius:14px;
+      background:linear-gradient(135deg, #174c3c 0%, #2d6e5a 100%);
+      color:#ffffff;
+      font-size:13px;
+      font-weight:800;
+      letter-spacing:0.5px;
+      text-transform:uppercase;
+      text-align:center;
+    }
+
+    .module p {
+      color:#33413a;
+      margin-bottom:14px;
+    }
+
+    .module-list {
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:10px 22px;
+      margin-top:14px;
+    }
+
+    .module-list div {
+      padding:10px 12px;
+      border-radius:12px;
+      background:#f3f8f5;
+      color:var(--green-800);
+      font-size:14px;
+      font-weight:700;
+      border:1px solid #dde7e0;
+    }
+
+    .footer {
+      margin-top:36px;
+      padding-top:20px;
+      border-top:1px solid var(--line);
+      text-align:center;
+      color:var(--green-800);
+      font-size:15px;
+      font-weight:700;
+      letter-spacing:0.3px;
+    }
+
+    @media (max-width:900px) {
+      .hero-grid,
+      .stats,
+      .grid-2,
+      .grid-3,
+      .outcome-grid,
+      .module-top,
+      .module-list {
+        grid-template-columns:1fr;
+      }
+
+      .hero { padding:42px 24px 34px; }
+      .content { padding:24px 20px 28px; }
+      h1 { font-size:34px; }
+      .section-title { font-size:28px; }
+    }
+  </style>
+<!--BODY-->
+<div class="shell">
+    <div class="page">
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">Program Syllabus</div>
+            <h1 style="color:#ffffff !important;">Strategic Talent Acquisition Certificate Program</h1>
+            <p>
+              Learn how to attract the right people, improve the candidate experience, build a stronger talent pipeline, and connect hiring strategy to business goals.
+            </p>
+          </div>
+          <div class="hero-panel">
+            <h3>At a glance</h3>
+            <ul>
+              <li>create a stronger talent acquisition strategy</li>
+              <li>build a clear employee value proposition</li>
+              <li>improve hiring speed and candidate experience</li>
+              <li>use analytics to make better hiring decisions</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <main class="content">
+        <div class="stats">
+          <div class="stat"><strong>36</strong><span>Hours</span></div>
+          <div class="stat"><strong>12</strong><span>Months Access</span></div>
+          <div class="stat"><strong>6</strong><span>Courses</span></div>
+          <div class="stat"><strong>13</strong><span>Modules</span></div>
+          <div class="stat"><strong>1</strong><span>Capstone</span></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="kicker">Simple meaning</div>
+            <h3>What talent acquisition means</h3>
+            <p>
+              Talent acquisition is the process of finding, attracting, choosing, and hiring the right people for current and future roles in an organisation.
+            </p>
+          </div>
+          <div class="card">
+            <div class="kicker">Overview</div>
+            <h3>What this program covers</h3>
+            <p>
+              This program focuses on strategic hiring. It explains how to align talent acquisition with business priorities, improve candidate experience, shape a stronger employer message, and build a better long-term talent pipeline.
+            </p>
+          </div>
+        </div>
+
+        <h2 class="section-title">Learning goals</h2>
+        <p class="section-text">
+          The uploaded syllabus highlights the core skills needed to make talent acquisition more strategic, more efficient, and more connected to business success.
+        </p>
+        <div class="grid-2">
+          <div class="feature">
+            <h3>Talent acquisition strategy</h3>
+            <p>Create and implement a talent acquisition strategy that supports business priorities and works well with HR processes.</p>
+          </div>
+          <div class="feature">
+            <h3>Employee value proposition</h3>
+            <p>Build and communicate an EVP that connects with the people your organisation wants to attract.</p>
+          </div>
+          <div class="feature">
+            <h3>Candidate experience</h3>
+            <p>Design a stronger and more memorable experience that keeps top candidates interested and engaged.</p>
+          </div>
+          <div class="feature">
+            <h3>Sprint recruiting</h3>
+            <p>Use agile hiring methods to prioritise vacancies, improve accountability, and move faster with better results.</p>
+          </div>
+        </div>
+
+        <h2 class="section-title">Curriculum structure</h2>
+        <p class="section-text">
+          The syllabus is organised into six learning blocks followed by a capstone project that helps you apply what you have learned.
+        </p>
+
+        <div class="modules">
+          <section class="module">
+            <div class="module-top">
+              <div class="module-badge">2 Modules</div>
+              <div>
+                <h3>Talent Acquisition Strategy &amp; Workforce Planning</h3>
+                <p>
+                  Learn how to create and implement a talent acquisition strategy that fits business goals. This section also covers workforce planning so you can place the right people in the right roles and build a stronger long-term talent pipeline.
+                </p>
+              </div>
+            </div>
+            <div class="module-list">
+              <div>Creating a Talent Acquisition Strategy</div>
+              <div>Workforce Planning for TA Professionals</div>
+            </div>
+          </section>
+
+          <section class="module">
+            <div class="module-top">
+              <div class="module-badge">2 Modules</div>
+              <div>
+                <h3>Sprint Recruiting</h3>
+                <p>
+                  Explore how agile and Kanban methods can improve recruitment. Learn how to prioritise important vacancies, reduce friction with stakeholders, improve hiring manager accountability, and create a better candidate experience.
+                </p>
+              </div>
+            </div>
+            <div class="module-list">
+              <div>Setting Up Sprint Recruiting</div>
+              <div>Sprint Best Practices &amp; Metrics</div>
+            </div>
+          </section>
+
+          <section class="module">
+            <div class="module-top">
+              <div class="module-badge">3 Modules</div>
+              <div>
+                <h3>Design Thinking and Candidate Experience</h3>
+                <p>
+                  Learn how to design better candidate experiences across the hiring journey. This section introduces design thinking, experience design, and employer brand ideas that can help your organisation stand out.
+                </p>
+              </div>
+            </div>
+            <div class="module-list">
+              <div>The Principles of Design Thinking in CX</div>
+              <div>Creating Impactful Candidate Experiences</div>
+              <div>Implementing Your CX Strategy</div>
+            </div>
+          </section>
+
+          <section class="module">
+            <div class="module-top">
+              <div class="module-badge">3 Modules</div>
+              <div>
+                <h3>Redefining Your Employee Value Proposition</h3>
+                <p>
+                  Understand how to shape an EVP that fits your employer brand and talent strategy. Learn about both tangible and intangible EVP elements, and how to keep your EVP competitive as employee expectations change.
+                </p>
+              </div>
+            </div>
+            <div class="module-list">
+              <div>EVP Fundamentals</div>
+              <div>Tangible EVP Dimensions</div>
+              <div>Intangible EVP Dimensions</div>
+            </div>
+          </section>
+
+          <section class="module">
+            <div class="module-top">
+              <div class="module-badge">1 Module</div>
+              <div>
+                <h3>Talent Acquisition Management</h3>
+                <p>
+                  Take a broader, more strategic view of talent acquisition. This part covers holistic TA, business acumen, using data across the recruitment funnel, and practical approaches for diversity hiring.
+                </p>
+              </div>
+            </div>
+            <div class="module-list">
+              <div>Holistic Talent Acquisition</div>
+              <div>TA Partnerships &amp; Business Acumen</div>
+              <div>Data Across the Recruitment Funnel</div>
+              <div>Hiring for Diversity</div>
+            </div>
+          </section>
+
+          <section class="module">
+            <div class="module-top">
+              <div class="module-badge">2 Modules</div>
+              <div>
+                <h3>Recruitment Analytics</h3>
+                <p>
+                  Learn how to use data to improve talent acquisition decisions. This includes measuring employer brand, candidate experience, candidate quality, and recruitment funnel performance so you can build a more effective strategy.
+                </p>
+              </div>
+            </div>
+            <div class="module-list">
+              <div>Measuring Brands &amp; Experiences</div>
+              <div>Measuring the Recruitment Funnel</div>
+            </div>
+          </section>
+
+          <section class="module">
+            <div class="module-top">
+              <div class="module-badge">1 Module</div>
+              <div>
+                <h3>Capstone Project</h3>
+                <p>
+                  The program ends with a practical project that gives learners the chance to apply their new knowledge and skills in a real-world way.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <h2 class="section-title">How you will learn</h2>
+        <p class="section-text">
+          The uploaded syllabus describes a flexible online learning experience with practical work and helpful supporting materials.
+        </p>
+        <div class="grid-3">
+          <div class="feature">
+            <h3>Real-world practice</h3>
+            <p>Build practical skills through case studies, assignments, project work, and a final capstone activity.</p>
+          </div>
+          <div class="feature">
+            <h3>Self-paced learning</h3>
+            <p>Study online in your own time with structured lessons and extended access to the course materials.</p>
+          </div>
+          <div class="feature">
+            <h3>Useful resources</h3>
+            <p>Use reading materials, templates, guides, and extra content that support learning and make ideas easier to apply.</p>
+          </div>
+        </div>
+
+        <h2 class="section-title">What this prepares you for</h2>
+        <div class="outcome-grid">
+          <div class="callout">
+            <div class="kicker">Confidence</div>
+            <h3>Stronger hiring decisions</h3>
+            <p>
+              After working through this syllabus, learners should feel more prepared to design better hiring strategies, improve candidate experiences, and use data more confidently.
+            </p>
+          </div>
+          <div class="callout">
+            <div class="kicker">Impact</div>
+            <h3>Long-term business value</h3>
+            <p>
+              The overall aim is to help professionals create a talent acquisition function that supports business goals, builds a competitive advantage, and strengthens long-term workforce success.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer">British School of Outdoor Education</div>
+      </main>
+    </div>
+  </div>

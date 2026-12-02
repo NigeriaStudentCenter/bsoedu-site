@@ -460,3 +460,4 @@ html,.bg-dark,.site-footer { background:#140821; } .site-header { background:rgb
 .portrait { width:260px; height:auto; aspect-ratio:3/4; object-fit:cover; border-radius:22px; border:6px solid #fff; outline:1px solid var(--sand); box-shadow:var(--shadow-lg); display:block; }
 .founder { grid-template-columns:260px 1fr; }
 @media (max-width: 760px) { .founder { grid-template-columns:1fr; } .portrait { width:180px; } }
+.catalogue strong a { color: inherit; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }

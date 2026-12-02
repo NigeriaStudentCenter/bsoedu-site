@@ -1,4 +1,529 @@
-<!doctype html><html lang="en-GB"><head>
-  <meta name="robots" content="noindex"><meta charset="utf-8"><title>Moved | BSOE</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="https://bsoedu.org/hr-professionals/"><meta http-equiv="refresh" content="0; url=/bsoedu-site/hr-professionals/">
-</head><body><p>This page has moved to <a href="/bsoedu-site/hr-professionals/">https://bsoedu.org/hr-professionals/</a>.</p></body></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Application Activity | BSOE</title>
+<meta name="description" content="Sort the AI Opportunities Drag each opportunity into the correct AI application group: Individual , Team , or Enterprise . Then click Check Answers to see">
+<link rel="canonical" href="https://bsoedu.org/ai-application-activity/">
+<link rel="icon" href="/bsoedu-site/assets/favicon.png">
+<style>
+    :root {
+      --green-dark: #0f4d3c;
+      --green-mid: #1d6a54;
+      --green-soft: #e8f3ee;
+      --cream: #fbfaf5;
+      --white: #ffffff;
+      --text: #1f2a24;
+      --muted: #607067;
+      --line: #d8e4dc;
+      --good: #1f7a45;
+      --bad: #b42318;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #f2f7f4 0%, #edf4f0 100%);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: var(--white);
+      border-radius: 26px;
+      padding: 34px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 2rem;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 900px;
+      color: rgba(255,255,255,.92);
+      font-size: 1rem;
+    }
+
+    .toolbar, .info {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar .left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform .15s ease, opacity .15s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    }
+
+    button:hover { transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+
+    .primary { background: var(--green-dark); color: white; }
+    .secondary { background: white; color: var(--green-dark); border: 1px solid var(--line); }
+    .ghost { background: var(--green-soft); color: var(--green-dark); }
+
+    .score {
+      font-weight: bold;
+      color: var(--green-dark);
+      padding: 8px 12px;
+      background: var(--green-soft);
+      border-radius: 999px;
+    }
+
+    .status {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .status.show { display: block; }
+    .status.good { background: #ebf7ef; color: var(--good); border: 1px solid #cfe8d7; }
+    .status.bad { background: #fff1ef; color: var(--bad); border: 1px solid #f0d0cb; }
+
+    .instructions {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1.1fr 1.1fr 1.1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .bank, .column {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      min-height: 520px;
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.55);
+    }
+
+    .panel-head h2, .panel-head h3 {
+      margin: 0 0 6px;
+      color: var(--green-dark);
+      font-size: 1.15rem;
+    }
+
+    .panel-head p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .panel-body {
+      padding: 14px;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dropzone {
+      min-height: 420px;
+      border: 2px dashed transparent;
+      border-radius: 14px;
+      transition: background .15s ease, border-color .15s ease;
+    }
+
+    .dropzone.over {
+      border-color: #9cc8b4;
+      background: #f3faf6;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 6px 16px rgba(0,0,0,.05);
+      cursor: grab;
+      user-select: none;
+    }
+
+    .card:active { cursor: grabbing; }
+    .card strong {
+      display: block;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .card.correct {
+      border-color: #9ad1ac;
+      background: #f2fbf4;
+    }
+
+    .card.incorrect {
+      border-color: #efb2aa;
+      background: #fff6f4;
+    }
+
+    .small-note {
+      margin-top: 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .legend .item {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .legend .item strong {
+      color: var(--green-dark);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    @media (max-width: 1080px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .bank, .column {
+        min-height: auto;
+      }
+
+      .panel-body, .dropzone {
+        min-height: 180px;
+      }
+    }
+  </style>
+
+<style>.bsoe-tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media (max-width:700px){body *{min-width:0}.cover,.section{max-width:100%;box-sizing:border-box}.page{box-sizing:border-box}}</style>
+</head>
+<body>
+<div class="bsoe-libbar" style="all:initial;display:block;background:#2a1747;font-family:Inter,Arial,Helvetica,sans-serif;position:relative;z-index:50">
+<div style="max-width:1200px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between">
+<a href="/bsoedu-site/" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:16px"><img src="/bsoedu-site/assets/logo-256.png" alt="" width="30" height="30" style="border-radius:50%;background:#fff">BSOE</a>
+<span style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px">
+<a href="/bsoedu-site/hr-resources/" style="all:unset;cursor:pointer;color:#f3e8ff">&larr; AI for HR library</a>
+<a href="/bsoedu-site/hr-professionals/" style="all:unset;cursor:pointer;color:#f3e8ff">AI for HR programmes</a>
+<a href="/bsoedu-site/contact/?for=HR" style="all:unset;cursor:pointer;background:linear-gradient(135deg,#c9a24a,#ecd9a3);color:#2a1747;font-weight:700;padding:8px 14px;border-radius:999px">Book a free call</a></span></div></div>
+
+<div class="wrap">
+    <section class="hero">
+      <h1>Sort the AI Opportunities</h1>
+      <p>
+        Drag each opportunity into the correct AI application group: <strong>Individual</strong>,
+        <strong>Team</strong>, or <strong>Enterprise</strong>. Then click <strong>Check Answers</strong>
+        to see how you did.
+      </p>
+    </section>
+
+    <section class="info">
+      <p class="instructions">
+        <strong>How to play:</strong> Move each card from the opportunity bank into the group where it fits best.
+        Individual = one person uses AI for their own work. Team = a shared team workflow or service. Enterprise = AI works across the wider organization and supports bigger end-to-end processes or decisions.
+      </p>
+      <div class="legend">
+        <div class="item">
+          <strong>Individual</strong>
+          One person using AI to work faster, write better, think better, or complete tasks more efficiently.
+        </div>
+        <div class="item">
+          <strong>Team</strong>
+          A team using AI together in a shared process, service, or workflow.
+        </div>
+        <div class="item">
+          <strong>Enterprise</strong>
+          AI operating across the organization, connecting processes, data, or larger decisions.
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="left">
+        <button class="primary" id="checkBtn">Check Answers</button>
+        <button class="secondary" id="resetBtn">Reset</button>
+        <button class="ghost" id="showBtn">Show Answers</button>
+      </div>
+      <div class="score" id="scoreBox">Score: 0 / 9</div>
+    </section>
+
+    <div class="status" id="statusBox"></div>
+
+    <section class="layout">
+      <div class="bank">
+        <div class="panel-head">
+          <h2>Opportunity Bank</h2>
+          <p>Start here. Drag each card into the best group.</p>
+        </div>
+        <div class="panel-body dropzone" id="bank" data-group="bank"></div>
+      </div>
+
+      <div class="column">
+        <div class="panel-head">
+          <h3>Individual</h3>
+          <p>AI supports one person in their own daily work.</p>
+        </div>
+        <div class="panel-body dropzone" id="individual" data-group="individual"></div>
+      </div>
+
+      <div class="column">
+        <div class="panel-head">
+          <h3>Team</h3>
+          <p>AI supports a shared workflow or service used by a team.</p>
+        </div>
+        <div class="panel-body dropzone" id="team" data-group="team"></div>
+      </div>
+
+      <div class="column">
+        <div class="panel-head">
+          <h3>Enterprise</h3>
+          <p>AI supports wider organizational processes and larger decisions.</p>
+        </div>
+        <div class="panel-body dropzone" id="enterprise" data-group="enterprise"></div>
+      </div>
+    </section>
+
+    <p class="small-note">
+      This activity is built with plain HTML, CSS, and JavaScript so it can be adapted for SharePoint more easily.
+    </p>
+  </div>
+
+  <script>
+    const cards = [
+      {
+        id: 'c1',
+        title: 'Write a better job advert',
+        text: 'An HR business partner uses AI to improve the wording of a job advert before posting it.',
+        answer: 'individual'
+      },
+      {
+        id: 'c2',
+        title: 'Summarize policy notes',
+        text: 'A manager uses AI to turn a long policy document into a short summary for quick review.',
+        answer: 'individual'
+      },
+      {
+        id: 'c3',
+        title: 'Draft interview questions',
+        text: 'A recruiter uses AI to create first-draft interview questions for a role they are hiring for.',
+        answer: 'individual'
+      },
+      {
+        id: 'c4',
+        title: 'Shared HR help chatbot',
+        text: 'The HR team uses an AI assistant to answer common employee questions about leave, benefits, and policies.',
+        answer: 'team'
+      },
+      {
+        id: 'c5',
+        title: 'Team recruitment screening workflow',
+        text: 'The talent team uses AI to rank applications and help shortlist candidates for review.',
+        answer: 'team'
+      },
+      {
+        id: 'c6',
+        title: 'Learning team skills-gap dashboard',
+        text: 'The learning and development team uses AI to spot skills gaps across departments and suggest training needs.',
+        answer: 'team'
+      },
+      {
+        id: 'c7',
+        title: 'Organization-wide workforce planning',
+        text: 'AI analyzes staffing trends, turnover data, and future demand to support long-term workforce planning across the business.',
+        answer: 'enterprise'
+      },
+      {
+        id: 'c8',
+        title: 'End-to-end employee lifecycle automation',
+        text: 'AI connects hiring, onboarding, performance, and development data across the whole organization.',
+        answer: 'enterprise'
+      },
+      {
+        id: 'c9',
+        title: 'Enterprise wellbeing and retention forecasting',
+        text: 'AI uses patterns across the company to identify burnout and retention risks for leadership review.',
+        answer: 'enterprise'
+      }
+    ];
+
+    const zones = {
+      bank: document.getElementById('bank'),
+      individual: document.getElementById('individual'),
+      team: document.getElementById('team'),
+      enterprise: document.getElementById('enterprise')
+    };
+
+    const scoreBox = document.getElementById('scoreBox');
+    const statusBox = document.getElementById('statusBox');
+    const checkBtn = document.getElementById('checkBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const showBtn = document.getElementById('showBtn');
+
+    function createCard(card) {
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.draggable = true;
+      el.id = card.id;
+      el.dataset.answer = card.answer;
+      el.innerHTML = `<strong>${card.title}</strong><p>${card.text}</p>`;
+
+      el.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('text/plain', card.id);
+      });
+
+      return el;
+    }
+
+    function renderBank() {
+      Object.values(zones).forEach(zone => zone.innerHTML = '');
+      cards.forEach(card => zones.bank.appendChild(createCard(card)));
+      clearFeedback();
+      updateScore(0, cards.length);
+    }
+
+    function clearFeedback() {
+      document.querySelectorAll('.card').forEach(card => {
+        card.classList.remove('correct', 'incorrect');
+      });
+      statusBox.className = 'status';
+      statusBox.textContent = '';
+    }
+
+    function updateScore(score, total) {
+      scoreBox.textContent = `Score: ${score} / ${total}`;
+    }
+
+    Object.values(zones).forEach(zone => {
+      zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        zone.classList.add('over');
+      });
+
+      zone.addEventListener('dragleave', () => {
+        zone.classList.remove('over');
+      });
+
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('over');
+        const id = e.dataTransfer.getData('text/plain');
+        const card = document.getElementById(id);
+        if (card) zone.appendChild(card);
+      });
+    });
+
+    checkBtn.addEventListener('click', () => {
+      let correct = 0;
+      let inBank = 0;
+      clearFeedback();
+
+      document.querySelectorAll('.card').forEach(card => {
+        const parentGroup = card.parentElement.dataset.group;
+        if (parentGroup === 'bank') {
+          inBank += 1;
+          card.classList.add('incorrect');
+          return;
+        }
+        if (parentGroup === card.dataset.answer) {
+          correct += 1;
+          card.classList.add('correct');
+        } else {
+          card.classList.add('incorrect');
+        }
+      });
+
+      updateScore(correct, cards.length);
+      statusBox.classList.add('show');
+
+      if (correct === cards.length) {
+        statusBox.classList.add('good');
+        statusBox.textContent = 'Excellent — every opportunity is in the correct AI application group.';
+      } else {
+        statusBox.classList.add('bad');
+        const notCorrect = cards.length - correct;
+        statusBox.textContent = `You have ${correct} correct. ${notCorrect} still need attention${inBank ? ', and some cards are still in the opportunity bank' : ''}.`;
+      }
+    });
+
+    resetBtn.addEventListener('click', renderBank);
+
+    showBtn.addEventListener('click', () => {
+      clearFeedback();
+      document.querySelectorAll('.card').forEach(card => {
+        const answerZone = zones[card.dataset.answer];
+        answerZone.appendChild(card);
+        card.classList.add('correct');
+      });
+      updateScore(cards.length, cards.length);
+      statusBox.className = 'status show good';
+      statusBox.textContent = 'Answers revealed. You can click Reset to try the activity again.';
+    });
+
+    renderBank();
+  </script>
+
+<div style="all:initial;display:block;background:#2a1747;color:#e9ddf7;font-family:Inter,Arial,Helvetica,sans-serif;font-size:13px;text-align:center;padding:18px">
+&copy; The British School of Outdoor Education (BSOE) &middot; <a href="/bsoedu-site/privacy-policy/" style="color:#e9ddf7">Privacy</a> &middot; <a href="/bsoedu-site/hr-resources/" style="color:#e9ddf7">AI for HR library</a></div>
+</body>
+</html>

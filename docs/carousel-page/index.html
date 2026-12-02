@@ -1,4 +1,538 @@
-<!doctype html><html lang="en-GB"><head>
-  <meta name="robots" content="noindex"><meta charset="utf-8"><title>Moved | BSOE</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="https://bsoedu.org/hr-professionals/"><meta http-equiv="refresh" content="0; url=/bsoedu-site/hr-professionals/">
-</head><body><p>This page has moved to <a href="/bsoedu-site/hr-professionals/">https://bsoedu.org/hr-professionals/</a>.</p></body></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel Page | BSOE</title>
+<meta name="description" content="BrightPath Care AI Strategy Carousel This carousel presents the automated candidate screening use case, from the promise of value to success measures,">
+<link rel="canonical" href="https://bsoedu.org/carousel-page/">
+<link rel="icon" href="/bsoedu-site/assets/favicon.png">
+<style>
+    :root {
+      --green-dark: #0f4d3c;
+      --green-mid: #1c6b55;
+      --green-soft: #e8f3ee;
+      --cream: #fbfaf5;
+      --white: #ffffff;
+      --text: #1f2a24;
+      --muted: #617067;
+      --line: #d8e4dc;
+      --shadow: 0 12px 30px rgba(0,0,0,.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #f3f7f4 0%, #edf4f0 100%);
+      line-height: 1.6;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid)) !important;
+      color: #ffffff !important;
+      border-radius: 28px;
+      padding: 34px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 2rem;
+      line-height: 1.15;
+      color: #ffffff !important;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 900px;
+      color: rgba(255,255,255,.92) !important;
+      font-size: 1rem;
+    }
+
+    .carousel-shell {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .carousel-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .slides {
+      position: relative;
+      min-height: 650px;
+    }
+
+    .slide {
+      display: none;
+      padding: 28px;
+      animation: fade 0.28s ease;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #slide-1:checked ~ .slides .slide-1,
+    #slide-2:checked ~ .slides .slide-2,
+    #slide-3:checked ~ .slides .slide-3,
+    #slide-4:checked ~ .slides .slide-4,
+    #slide-5:checked ~ .slides .slide-5 {
+      display: block;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      color: var(--green-dark);
+      font-size: 1.8rem;
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      color: var(--green-dark);
+      font-size: 1.1rem;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 950px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.04);
+    }
+
+    .metric .big {
+      display: block;
+      font-size: 2rem;
+      line-height: 1;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+
+    .timeline-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: #f7faf8;
+      margin-top: 16px;
+    }
+
+    .phase-list,
+    .vendor-list,
+    .enabler-list {
+      margin: 16px 0 0;
+      padding-left: 20px;
+    }
+
+    .phase-list li,
+    .vendor-list li,
+    .enabler-list li {
+      margin-bottom: 8px;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 22px 22px;
+      border-top: 1px solid var(--line);
+      background: rgba(255,255,255,.65);
+      flex-wrap: wrap;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-label {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,.08);
+      cursor: pointer;
+      user-select: none;
+      transition: transform .15s ease;
+    }
+
+    .nav-label:hover {
+      transform: translateY(-1px);
+    }
+
+    .prev-btn {
+      background: #ffffff;
+      color: var(--green-dark);
+      border: 1px solid var(--line);
+    }
+
+    .next-btn {
+      background: var(--green-dark);
+      color: #ffffff;
+      border: 1px solid var(--green-dark);
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .counter {
+      color: var(--muted);
+      font-weight: 700;
+      margin-right: 6px;
+      font-size: 0.95rem;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #bfd8cd;
+      display: inline-block;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    #slide-1:checked ~ .controls .dots label[for="slide-1"],
+    #slide-2:checked ~ .controls .dots label[for="slide-2"],
+    #slide-3:checked ~ .controls .dots label[for="slide-3"],
+    #slide-4:checked ~ .controls .dots label[for="slide-4"],
+    #slide-5:checked ~ .controls .dots label[for="slide-5"] {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+    }
+
+    .slide-nav {
+      display: none;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    #slide-1:checked ~ .slides .slide-1 .slide-nav,
+    #slide-2:checked ~ .slides .slide-2 .slide-nav,
+    #slide-3:checked ~ .slides .slide-3 .slide-nav,
+    #slide-4:checked ~ .slides .slide-4 .slide-nav,
+    #slide-5:checked ~ .slides .slide-5 .slide-nav {
+      display: flex;
+    }
+
+    .slide-counter {
+      display: none;
+    }
+
+    #slide-1:checked ~ .controls .counter::after { content: "1 / 5"; }
+    #slide-2:checked ~ .controls .counter::after { content: "2 / 5"; }
+    #slide-3:checked ~ .controls .counter::after { content: "3 / 5"; }
+    #slide-4:checked ~ .controls .counter::after { content: "4 / 5"; }
+    #slide-5:checked ~ .controls .counter::after { content: "5 / 5"; }
+
+    @media (max-width: 900px) {
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .slides {
+        min-height: auto;
+      }
+
+      .slide {
+        padding: 22px;
+      }
+
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .dots {
+        justify-content: center;
+      }
+
+      .slide-nav {
+        flex-direction: column;
+      }
+    }
+  </style>
+
+<style>.bsoe-tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media (max-width:700px){body *{min-width:0}.cover,.section{max-width:100%;box-sizing:border-box}.page{box-sizing:border-box}}</style>
+</head>
+<body>
+<div class="bsoe-libbar" style="all:initial;display:block;background:#2a1747;font-family:Inter,Arial,Helvetica,sans-serif;position:relative;z-index:50">
+<div style="max-width:1200px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between">
+<a href="/bsoedu-site/" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:16px"><img src="/bsoedu-site/assets/logo-256.png" alt="" width="30" height="30" style="border-radius:50%;background:#fff">BSOE</a>
+<span style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px">
+<a href="/bsoedu-site/hr-resources/" style="all:unset;cursor:pointer;color:#f3e8ff">&larr; AI for HR library</a>
+<a href="/bsoedu-site/hr-professionals/" style="all:unset;cursor:pointer;color:#f3e8ff">AI for HR programmes</a>
+<a href="/bsoedu-site/contact/?for=HR" style="all:unset;cursor:pointer;background:linear-gradient(135deg,#c9a24a,#ecd9a3);color:#2a1747;font-weight:700;padding:8px 14px;border-radius:999px">Book a free call</a></span></div></div>
+
+<div class="wrap">
+    <section class="hero">
+      <h1>BrightPath Care AI Strategy Carousel</h1>
+      <p>
+        This carousel presents the automated candidate screening use case, from the promise of value
+        to success measures, implementation timeline, vendor selection, and success enablers.
+      </p>
+    </section>
+
+    <section class="carousel-shell">
+      <input class="carousel-radio" type="radio" name="carousel" id="slide-1" checked>
+      <input class="carousel-radio" type="radio" name="carousel" id="slide-2">
+      <input class="carousel-radio" type="radio" name="carousel" id="slide-3">
+      <input class="carousel-radio" type="radio" name="carousel" id="slide-4">
+      <input class="carousel-radio" type="radio" name="carousel" id="slide-5">
+
+      <div class="slides">
+        <article class="slide slide-1">
+          <span class="pill">Slide 1</span>
+          <h2>Present the promise of value</h2>
+          <p class="lead">
+            Grace highlights the promise of value at the center of the strategy: improving HR efficiency
+            while strengthening workforce planning and retention.
+          </p>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Why this use case matters</h3>
+              <p>
+                BrightPath Care wants to use automated candidate screening for high-volume hiring so the
+                HR team can spend less time screening résumés and more time on higher-value work.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Expected value</h3>
+              <ul class="enabler-list">
+                <li>Reduce time spent on résumé screening</li>
+                <li>Improve efficiency in high-volume hiring</li>
+                <li>Minimize bias in hiring decisions</li>
+                <li>Increase recruiter productivity</li>
+              </ul>
+            </div>
+          </div>
+          <div class="slide-nav">
+            <span></span>
+            <label class="nav-label next-btn" for="slide-2">Next</label>
+          </div>
+        </article>
+
+        <article class="slide slide-2">
+          <span class="pill">Slide 2</span>
+          <h2>Define success measures</h2>
+          <p class="lead">
+            The team sets clear measures so they can track whether the automated screening use case is successful.
+          </p>
+          <div class="grid-2">
+            <div class="card metric">
+              <span class="big">70%</span>
+              <h3>Reduction in résumé screening time</h3>
+              <p>
+                Measure the average time spent per résumé before and after AI implementation. The target is
+                at least a 70% reduction, for example from 10 minutes per résumé to 3 minutes.
+              </p>
+            </div>
+            <div class="card metric">
+              <span class="big">40%</span>
+              <h3>Increase in recruiter productivity</h3>
+              <p>
+                Track how much recruiter time is moved into higher-value activities such as interviews,
+                candidate engagement, and strategic hiring support. The target is to shift at least 40%
+                of screening time toward these tasks.
+              </p>
+            </div>
+          </div>
+          <div class="slide-nav">
+            <label class="nav-label prev-btn" for="slide-1">Previous</label>
+            <label class="nav-label next-btn" for="slide-3">Next</label>
+          </div>
+        </article>
+
+        <article class="slide slide-3">
+          <span class="pill">Slide 3</span>
+          <h2>Implementation plan and timeline</h2>
+          <p class="lead">
+            The team maps out the timeline for the automated screening use case and identifies eight phases
+            in the implementation plan.
+          </p>
+
+          
+
+          <div class="card" style="margin-top:16px;">
+            <h3>Eight phases in the plan</h3>
+            <ol class="phase-list">
+              <li>Planning phase</li>
+              <li>Vendor selection and contracting</li>
+              <li>Pilot program preparation</li>
+              <li>Pilot execution</li>
+              <li>Evaluation and analysis</li>
+              <li>Full-scale implementation planning</li>
+              <li>Final full-scale implementation</li>
+              <li>Post-implementation review</li>
+            </ol>
+          </div>
+          <div class="slide-nav">
+            <label class="nav-label prev-btn" for="slide-2">Previous</label>
+            <label class="nav-label next-btn" for="slide-4">Next</label>
+          </div>
+        </article>
+
+        <article class="slide slide-4">
+          <span class="pill">Slide 4</span>
+          <h2>Select the appropriate vendor</h2>
+          <p class="lead">
+            With the plan and BrightPath Care’s needs clear, the team now needs to evaluate suitable vendors.
+          </p>
+          <div class="grid-2">
+            <div class="card">
+              <h3>What the vendor must support</h3>
+              <ul class="vendor-list">
+                <li>Integration with the existing ATS or HR systems</li>
+                <li>Reliable performance during high-volume hiring</li>
+                <li>Bias mitigation and transparent screening logic</li>
+                <li>Strong data privacy and security controls</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>What the team should compare</h3>
+              <ul class="vendor-list">
+                <li>Cost and contract flexibility</li>
+                <li>Ease of implementation and support</li>
+                <li>Training and onboarding offered by the vendor</li>
+                <li>Compliance readiness for South African requirements</li>
+              </ul>
+            </div>
+          </div>
+          <div class="slide-nav">
+            <label class="nav-label prev-btn" for="slide-3">Previous</label>
+            <label class="nav-label next-btn" for="slide-5">Next</label>
+          </div>
+        </article>
+
+        <article class="slide slide-5">
+          <span class="pill">Slide 5</span>
+          <h2>Success enablers</h2>
+          <p class="lead">
+            The team identifies the organizational capabilities, legal and governance frameworks, and
+            change management actions needed to support successful implementation.
+          </p>
+          <div class="grid-3">
+            <div class="card">
+              <h3>AI and data infrastructure readiness</h3>
+              <p>
+                Strengthen the technical foundation by integrating with the existing ATS, putting data
+                governance protocols in place, and carrying out system stress tests to maintain performance
+                during high-volume hiring.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Legal and compliance alignment</h3>
+              <p>
+                HR and legal teams review regulations to ensure compliance with South African labor laws,
+                POPIA, and bias mitigation best practices, with quarterly audits to manage emerging risks.
+              </p>
+            </div>
+            <div class="card">
+              <h3>AI adoption and change management</h3>
+              <p>
+                Launch a structured onboarding program that includes stakeholder engagement workshops,
+                recruiter AI training sessions, and leadership alignment meetings to drive adoption and
+                strengthen AI-human collaboration.
+              </p>
+            </div>
+          </div>
+          <div class="slide-nav">
+            <label class="nav-label prev-btn" for="slide-4">Previous</label>
+            <label class="nav-label next-btn" for="slide-1">Back to start</label>
+          </div>
+        </article>
+      </div>
+
+      <div class="controls">
+        <div></div>
+        <div class="dots">
+          <span class="counter"></span>
+          <label class="dot" for="slide-1" aria-label="Go to slide 1"></label>
+          <label class="dot" for="slide-2" aria-label="Go to slide 2"></label>
+          <label class="dot" for="slide-3" aria-label="Go to slide 3"></label>
+          <label class="dot" for="slide-4" aria-label="Go to slide 4"></label>
+          <label class="dot" for="slide-5" aria-label="Go to slide 5"></label>
+        </div>
+      </div>
+    </section>
+  </div>
+
+<div style="all:initial;display:block;background:#2a1747;color:#e9ddf7;font-family:Inter,Arial,Helvetica,sans-serif;font-size:13px;text-align:center;padding:18px">
+&copy; The British School of Outdoor Education (BSOE) &middot; <a href="/bsoedu-site/privacy-policy/" style="color:#e9ddf7">Privacy</a> &middot; <a href="/bsoedu-site/hr-resources/" style="color:#e9ddf7">AI for HR library</a></div>
+</body>
+</html>

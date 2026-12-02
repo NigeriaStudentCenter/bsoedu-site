@@ -1,4 +1,579 @@
-<!doctype html><html lang="en-GB"><head>
-  <meta name="robots" content="noindex"><meta charset="utf-8"><title>Moved | BSOE</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="https://bsoedu.org/hr-professionals/"><meta http-equiv="refresh" content="0; url=/bsoedu-site/hr-professionals/">
-</head><body><p>This page has moved to <a href="/bsoedu-site/hr-professionals/">https://bsoedu.org/hr-professionals/</a>.</p></body></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital HR Syllabus | BSOE</title>
+<meta name="description" content="Program Syllabus Digital HR Certificate Program Learn how to use technology to improve HR processes, build better employee experiences, lead digital">
+<link rel="canonical" href="https://bsoedu.org/digital-hr-syllabus/">
+<link rel="icon" href="/bsoedu-site/assets/favicon.png">
+<style>
+    :root {
+      --green-900: #103a2f;
+      --green-800: #174c3c;
+      --green-700: #2c6d58;
+      --green-100: #e7f1ec;
+      --cream: #f8f6ef;
+      --cream-2: #fcfbf7;
+      --white: #ffffff;
+      --ink: #1f2a24;
+      --muted: #5b6962;
+      --line: #dbe4dd;
+      --page-shadow: 0 22px 48px rgba(0,0,0,0.18);
+      --card-shadow: 0 12px 28px rgba(16,58,47,0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.08) 0, rgba(255,255,255,0) 28%),
+        linear-gradient(135deg, #0f352a 0%, #174c3c 45%, #255f4c 100%);
+    }
+
+    .shell {
+      padding: 28px 14px 40px;
+    }
+
+    .page {
+      max-width: 1020px;
+      margin: 0 auto;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--cream);
+      box-shadow: var(--page-shadow);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 58px 48px 42px;
+      background: linear-gradient(135deg, #103a2f 0%, #174c3c 48%, #2f705b 100%);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      z-index: 0;
+    }
+
+    .hero::before {
+      width: 270px;
+      height: 270px;
+      top: -90px;
+      right: -70px;
+    }
+
+    .hero::after {
+      width: 210px;
+      height: 210px;
+      left: -55px;
+      bottom: -90px;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 26px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      color: #ecfaf4;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 46px;
+      line-height: 1.05;
+      font-weight: 800;
+      color: #ffffff !important;
+      text-shadow: 0 1px 0 rgba(0,0,0,0.08);
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 680px;
+      font-size: 18px;
+      color: #f5fffb;
+    }
+
+    .hero-panel {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .hero-panel h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      color: #ffffff;
+    }
+
+    .hero-panel ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #eef9f4;
+      font-size: 15px;
+    }
+
+    .content {
+      padding: 34px 42px 42px;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
+    }
+
+    .stats,
+    .grid-2,
+    .grid-3,
+    .outcome-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .stats {
+      grid-template-columns: repeat(5, minmax(0,1fr));
+      margin-bottom: 28px;
+    }
+
+    .grid-2,
+    .outcome-grid {
+      grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0,1fr));
+    }
+
+    .stat,
+    .card,
+    .feature,
+    .module,
+    .callout {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .stat {
+      padding: 18px 14px;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f7fbf8 100%);
+    }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 28px;
+      line-height: 1;
+      color: var(--green-800);
+    }
+
+    .stat span {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+    }
+
+    .card,
+    .feature,
+    .callout {
+      padding: 22px;
+    }
+
+    .kicker {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--green-100);
+      color: var(--green-800);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .section-title {
+      margin: 34px 0 12px;
+      font-size: 32px;
+      line-height: 1.12;
+      color: var(--green-800);
+    }
+
+    .section-text {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .card h3,
+    .feature h3,
+    .callout h3,
+    .module h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.2;
+      color: var(--green-800);
+    }
+
+    p { margin: 0; font-size: 16px; }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin: 0 0 8px; font-size: 15px; }
+
+    .modules {
+      display: grid;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .module {
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+      background: linear-gradient(180deg, #ffffff 0%, #fafdfb 100%);
+    }
+
+    .module::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      bottom: -30px;
+      width: 140px;
+      height: 140px;
+      border-radius: 28px;
+      background: radial-gradient(circle, rgba(23,76,60,0.09) 0%, rgba(23,76,60,0.02) 65%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .module-top {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .module-badge {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #174c3c 0%, #2d6e5a 100%);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .module p {
+      color: #33413a;
+      margin-bottom: 14px;
+    }
+
+    .module-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px 22px;
+      margin-top: 14px;
+    }
+
+    .module-list div {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f3f8f5;
+      color: var(--green-800);
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid #dde7e0;
+    }
+
+    .footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--green-800);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .stats,
+      .grid-2,
+      .grid-3,
+      .outcome-grid,
+      .module-top,
+      .module-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { padding: 42px 24px 34px; }
+      .content { padding: 24px 20px 28px; }
+      h1 { font-size: 34px; }
+      .section-title { font-size: 28px; }
+    }
+  </style>
+
+<style>.bsoe-tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media (max-width:700px){body *{min-width:0}.cover,.section{max-width:100%;box-sizing:border-box}.page{box-sizing:border-box}}</style>
+</head>
+<body>
+<div class="bsoe-libbar" style="all:initial;display:block;background:#2a1747;font-family:Inter,Arial,Helvetica,sans-serif;position:relative;z-index:50">
+<div style="max-width:1200px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between">
+<a href="/bsoedu-site/" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:16px"><img src="/bsoedu-site/assets/logo-256.png" alt="" width="30" height="30" style="border-radius:50%;background:#fff">BSOE</a>
+<span style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px">
+<a href="/bsoedu-site/hr-resources/" style="all:unset;cursor:pointer;color:#f3e8ff">&larr; AI for HR library</a>
+<a href="/bsoedu-site/hr-professionals/" style="all:unset;cursor:pointer;color:#f3e8ff">AI for HR programmes</a>
+<a href="/bsoedu-site/contact/?for=HR" style="all:unset;cursor:pointer;background:linear-gradient(135deg,#c9a24a,#ecd9a3);color:#2a1747;font-weight:700;padding:8px 14px;border-radius:999px">Book a free call</a></span></div></div>
+
+<div class="shell">
+    <div class="page">
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">Program Syllabus</div>
+            <h1 style="color:#ffffff !important;">Digital HR Certificate Program</h1>
+            <p>
+              Learn how to use technology to improve HR processes, build better employee experiences, lead digital change, and help your organisation move confidently into the future of work.
+            </p>
+          </div>
+          <div class="hero-panel">
+            <h3>At a glance</h3>
+            <ul>
+              <li>improve employee experience with digital thinking</li>
+              <li>optimize and automate HR processes</li>
+              <li>lead digital change and adoption</li>
+              <li>build digital confidence and agility</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <main class="content">
+        <div class="stats">
+          <div class="stat"><strong>36</strong><span>Hours</span></div>
+          <div class="stat"><strong>12</strong><span>Months Access</span></div>
+          <div class="stat"><strong>5</strong><span>Courses</span></div>
+          <div class="stat"><strong>11</strong><span>Modules</span></div>
+          <div class="stat"><strong>1</strong><span>Capstone</span></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="kicker">Simple meaning</div>
+            <h3>What Digital HR means</h3>
+            <p>
+              Digital HR is the use of technology to improve HR work, support employees better, automate routine processes, and help the business grow.
+            </p>
+          </div>
+          <div class="card">
+            <div class="kicker">Overview</div>
+            <h3>What this program covers</h3>
+            <p>
+              This program explains how to build a stronger digital HR strategy, improve processes, design better employee experiences, lead digital change, and develop the digital mindset and skills needed in modern HR.
+            </p>
+          </div>
+        </div>
+
+        <h2 class="section-title">Learning goals</h2>
+        <p class="section-text">
+          The uploaded syllabus focuses on the key abilities needed to make HR more innovative, more efficient, and more valuable to the organisation. 
+        </p>
+        <div class="grid-2">
+          <div class="feature">
+            <h3>Employee experience</h3>
+            <p>Use design thinking to create effective and memorable digital experiences across the employee journey.</p>
+          </div>
+          <div class="feature">
+            <h3>HR automation</h3>
+            <p>Analyse, improve, and automate HR processes to increase efficiency, reduce errors, and save time.</p>
+          </div>
+          <div class="feature">
+            <h3>Digital change management</h3>
+            <p>Implement digital projects successfully, reduce resistance to change, and build stronger adoption across the organisation.</p>
+          </div>
+          <div class="feature">
+            <h3>Digital skills and expertise</h3>
+            <p>Develop the mindset, skills, and behaviour needed to become a digital innovator in HR.</p>
+          </div>
+        </div>
+
+        <h2 class="section-title">Curriculum structure</h2>
+        <p class="section-text">
+          The syllabus is organised into five learning blocks followed by a capstone project that helps you apply what you have learned in a practical way.
+        </p>
+
+        <div class="modules">
+          <section class="module">
+            <div class="module-top">
+              <div class="module-badge">1 Module</div>
+              <div>
+                <h3>Digital HR &amp; the Future of Work</h3>
+                <p>
+                  Learn how digital HR creates impact through real examples. This section explores digital HR interventions, building digital experiences, and benchmarking digital maturity so you can understand where your organisation stands.
+                </p>
+              </div>
+            </div>
+            <div class="module-list">
+              <div>Impact with Digital HR: Six Case Studies</div>
+              <div>Building Digital Experiences</div>
+              <div>Benchmarking Digital Maturity</div>
+            </div>
+          </section>
+
+          <section class="module">
+            <div class="module-top">
+              <div class="module-badge">3 Modules</div>
+              <div>
+                <h3>Design Thinking &amp; Employee Experience</h3>
+                <p>
+                  Learn how to use design thinking to improve the employee experience. This section shows how to understand internal customers, design better solutions, create an employee experience strategy, and build an EX function that fits your organisation.
+                </p>
+              </div>
+            </div>
+            <div class="module-list">
+              <div>Redefining EX with Design Thinking</div>
+              <div>Creating Impactful Employee Experiences</div>
+              <div>Building an EX Strategy and Function</div>
+            </div>
+          </section>
+
+          <section class="module">
+            <div class="module-top">
+              <div class="module-badge">3 Modules</div>
+              <div>
+                <h3>Automation in HR</h3>
+                <p>
+                  Learn how to map workflows, improve HR processes, and design automations that make work more efficient while keeping solutions employee-friendly and practical.
+                </p>
+              </div>
+            </div>
+            <div class="module-list">
+              <div>HR Automation: Principles &amp; Benefits</div>
+              <div>The 4D Framework for Optimizing HR Processes</div>
+              <div>Measuring Automation Success</div>
+            </div>
+          </section>
+
+          <section class="module">
+            <div class="module-top">
+              <div class="module-badge">2 Modules</div>
+              <div>
+                <h3>Digital Change Management</h3>
+                <p>
+                  Build the knowledge and skills needed to support digital change in the business. Learn how to reduce resistance, build commitment, align change with culture, and improve adoption.
+                </p>
+              </div>
+            </div>
+            <div class="module-list">
+              <div>Digital Change Management Fundamentals</div>
+              <div>Driving Digital Adoption</div>
+            </div>
+          </section>
+
+          <section class="module">
+            <div class="module-top">
+              <div class="module-badge">2 Modules</div>
+              <div>
+                <h3>Developing Digital Expertise</h3>
+                <p>
+                  Strengthen your digital mindset, digital agility, and ability to increase HR impact through smarter digital thinking and practice.
+                </p>
+              </div>
+            </div>
+            <div class="module-list">
+              <div>Developing Digital Agility</div>
+              <div>Hacking Digital HR</div>
+            </div>
+          </section>
+
+          <section class="module">
+            <div class="module-top">
+              <div class="module-badge">1 Module</div>
+              <div>
+                <h3>Capstone Project</h3>
+                <p>
+                  The capstone project gives learners the chance to apply what they have learned by creating practical deliverables such as a digital HR maturity assessment, process improvements, and a change readiness assessment.
+                </p>
+              </div>
+            </div>
+            <div class="module-list">
+              <div>Interactive Case Study</div>
+              <div>Capstone Exam</div>
+            </div>
+          </section>
+        </div>
+
+        <h2 class="section-title">How you will learn</h2>
+        <p class="section-text">
+          The uploaded syllabus describes a flexible online learning experience supported by practical work, case studies, and useful resources.
+        </p>
+        <div class="grid-3">
+          <div class="feature">
+            <h3>Real-world practice</h3>
+            <p>Build practical skills through case studies, project work, assignments, and a final capstone activity.</p>
+          </div>
+          <div class="feature">
+            <h3>Self-paced learning</h3>
+            <p>Study online in your own time with structured lessons, reading materials, and extended access to the program.</p>
+          </div>
+          <div class="feature">
+            <h3>Useful resources</h3>
+            <p>Use guides, templates, bonus materials, and practical tools designed to help you improve your work and save time.</p>
+          </div>
+        </div>
+
+        <h2 class="section-title">What this prepares you for</h2>
+        <div class="outcome-grid">
+          <div class="callout">
+            <div class="kicker">Confidence</div>
+            <h3>Stronger digital HR decisions</h3>
+            <p>
+              After working through this syllabus, learners should feel more prepared to improve processes, design better employee experiences, automate routine work, and support digital change.
+            </p>
+          </div>
+          <div class="callout">
+            <div class="kicker">Impact</div>
+            <h3>Long-term business value</h3>
+            <p>
+              The overall aim is to help professionals create more efficient, innovative, and future-ready HR practices that support both employees and the wider business.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer">British School of Outdoor Education</div>
+      </main>
+    </div>
+  </div>
+
+<div style="all:initial;display:block;background:#2a1747;color:#e9ddf7;font-family:Inter,Arial,Helvetica,sans-serif;font-size:13px;text-align:center;padding:18px">
+&copy; The British School of Outdoor Education (BSOE) &middot; <a href="/bsoedu-site/privacy-policy/" style="color:#e9ddf7">Privacy</a> &middot; <a href="/bsoedu-site/hr-resources/" style="color:#e9ddf7">AI for HR library</a></div>
+</body>
+</html>

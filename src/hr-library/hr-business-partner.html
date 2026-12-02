@@ -1,0 +1,602 @@
+<!--
+path: /hr-business-partner/
+title: HR Business Partner
+description: Program Syllabus HR Business Partner 2.0 This program helps you grow from doing everyday HR tasks to becoming a real business partner who helps the
+modified: 2026-03-13
+-->
+<style>
+    :root{
+      --green-950:#082c22;
+      --green-900:#0b3d2e;
+      --green-800:#0f4d3a;
+      --green-700:#16624a;
+      --green-600:#1f7a5c;
+      --green-100:#eaf5ef;
+      --cream:#fbfaf5;
+      --cream-2:#f6f3ea;
+      --white:#ffffff;
+      --gold:#d9b96e;
+      --text:#1f2937;
+      --muted:#5b6472;
+      --border:#d7e5dc;
+      --shadow:0 12px 28px rgba(11,61,46,0.10);
+      --radius:22px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:"Segoe UI", Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg,#f8fbf9 0%, #fbfaf5 100%);
+      line-height:1.65;
+    }
+
+    .page{
+      max-width:1180px;
+      margin:0 auto;
+      padding:24px;
+    }
+
+    .hero{
+      background:
+        radial-gradient(circle at top right, rgba(217,185,110,0.20), transparent 30%),
+        linear-gradient(135deg,var(--green-950),var(--green-800));
+      color:#fff;
+      border-radius:28px;
+      padding:48px 40px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+      margin-bottom:24px;
+    }
+
+    .hero:after{
+      content:"";
+      position:absolute;
+      right:-70px;
+      bottom:-70px;
+      width:250px;
+      height:250px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.06);
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:26px;
+      align-items:center;
+      position:relative;
+      z-index:1;
+    }
+
+    .eyebrow{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.12);
+      border:1px solid rgba(255,255,255,0.16);
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      margin-bottom:16px;
+    }
+
+    .hero h1{
+      margin:0 0 12px;
+      font-size:46px;
+      line-height:1.08;
+      font-weight:800;
+    }
+
+    .hero p{
+      margin:0;
+      font-size:18px;
+      color:rgba(255,255,255,0.92);
+      max-width:720px;
+    }
+
+    .hero-visual{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.14);
+      border-radius:24px;
+      padding:16px;
+    }
+
+    .section{
+      background:var(--cream);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:30px 28px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.04);
+      margin-bottom:20px;
+    }
+
+    .pill{
+      display:inline-block;
+      background:var(--green-100);
+      color:var(--green-800);
+      padding:7px 12px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      margin-bottom:12px;
+    }
+
+    h2{
+      margin:0 0 12px;
+      color:var(--green-900);
+      font-size:30px;
+      line-height:1.2;
+    }
+
+    h3{
+      margin:0 0 10px;
+      color:var(--green-800);
+      font-size:20px;
+      line-height:1.25;
+    }
+
+    p{
+      margin:0 0 12px;
+    }
+
+    .lead{
+      font-size:17px;
+      color:var(--muted);
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+      margin-top:16px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:16px;
+    }
+
+    .grid-4{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+      margin-top:16px;
+    }
+
+    .card{
+      background:linear-gradient(180deg,#ffffff 0%, #f9f7f0 100%);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:20px;
+    }
+
+    .stat{
+      border-left:5px solid var(--gold);
+      padding-left:14px;
+    }
+
+    .stat strong{
+      display:block;
+      color:var(--green-900);
+      font-size:26px;
+      line-height:1.1;
+      margin-bottom:8px;
+    }
+
+    .course-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+      margin-top:18px;
+    }
+
+    .course{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:20px;
+      overflow:hidden;
+    }
+
+    .course-head{
+      background:linear-gradient(135deg,var(--green-800),var(--green-600));
+      color:#fff;
+      padding:18px 20px;
+    }
+
+    .course-head h3{
+      color:#fff;
+      margin:0 0 6px;
+      font-size:22px;
+    }
+
+    .course-head p{
+      margin:0;
+      color:rgba(255,255,255,0.90);
+      font-size:14px;
+    }
+
+    .course-body{
+      padding:20px;
+    }
+
+    .module{
+      margin-bottom:16px;
+      padding-bottom:16px;
+      border-bottom:1px solid #e8eee9;
+    }
+
+    .module:last-child{
+      margin-bottom:0;
+      padding-bottom:0;
+      border-bottom:none;
+    }
+
+    .module h4{
+      margin:0 0 8px;
+      color:var(--green-800);
+      font-size:17px;
+    }
+
+    ul{
+      margin:10px 0 0 18px;
+      padding:0;
+    }
+
+    li{ margin-bottom:8px; }
+
+    .callout{
+      background:linear-gradient(135deg,#eef8f2,#fff7ea);
+      border:1px solid #e6dcc0;
+      border-left:6px solid var(--gold);
+      border-radius:18px;
+      padding:18px;
+      margin-top:16px;
+    }
+
+    .footer{
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+      padding:8px 0 20px;
+    }
+
+    svg{width:100%;height:auto;display:block}
+
+    @media (max-width: 980px){
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .course-grid{
+        grid-template-columns:1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px){
+      .page{padding:14px;}
+      .hero{padding:32px 22px;}
+      .hero h1{font-size:32px;}
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .course-grid{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
+<!--BODY-->
+<div class="page">
+
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Program Syllabus</div>
+          <h1>HR Business Partner 2.0</h1>
+          <p>
+            This program helps you grow from doing everyday HR tasks
+            to becoming a real business partner who helps the organisation make better people decisions.
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <svg viewBox="0 0 520 320" role="img" aria-label="HR learning illustration">
+            <rect x="0" y="0" width="520" height="320" rx="24" fill="rgba(255,255,255,0.06)"/>
+            <rect x="54" y="210" width="70" height="46" rx="12" fill="#ffffff" opacity="0.76"/>
+            <rect x="144" y="170" width="70" height="86" rx="12" fill="#ffffff" opacity="0.80"/>
+            <rect x="234" y="126" width="70" height="130" rx="12" fill="#ffffff" opacity="0.86"/>
+            <rect x="324" y="82" width="70" height="174" rx="12" fill="#ffffff" opacity="0.90"/>
+            <rect x="414" y="40" width="52" height="216" rx="12" fill="#d9b96e"/>
+            <path d="M72 178 C140 162,190 140,240 112 C292 84,350 64,438 32" fill="none" stroke="#d9b96e" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="438" cy="32" r="9" fill="#d9b96e"/>
+            <text x="58" y="286" fill="#ffffff" font-size="14" font-family="Segoe UI, Arial">Learn</text>
+            <text x="210" y="286" fill="#ffffff" font-size="14" font-family="Segoe UI, Arial">Grow</text>
+            <text x="388" y="286" fill="#ffffff" font-size="14" font-family="Segoe UI, Arial">Lead</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pill">Quick Overview</div>
+      <h2>What this program is about</h2>
+      <p class="lead">
+        A good HR business partner understands people, work, and business goals.
+        This program teaches you how to connect all three so you can add real value.
+      </p>
+
+      <div class="grid-4">
+        <div class="card stat">
+          <strong>Type</strong>
+          <p>Online and self-paced</p>
+        </div>
+        <div class="card stat">
+          <strong>Time</strong>
+          <p>About 33 hours</p>
+        </div>
+        <div class="card stat">
+          <strong>Access</strong>
+          <p>12 months</p>
+        </div>
+        <div class="card stat">
+          <strong>Structure</strong>
+          <p>8 courses + 1 capstone project</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pill">Who It Is For</div>
+      <h2>Who should join</h2>
+      <p class="lead">
+        This is a good fit for HR professionals who want to move beyond basic HR work
+        and become trusted partners who can speak confidently with managers and leaders.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Understand the business</h3>
+          <p>Learn how the organisation works and how HR supports results.</p>
+        </div>
+        <div class="card">
+          <h3>Influence people</h3>
+          <p>Build trust and speak with confidence in important conversations.</p>
+        </div>
+        <div class="card">
+          <h3>Use data and AI</h3>
+          <p>Learn simple ways to use HR data, dashboards, and AI tools better.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pill">Main Skills</div>
+      <h2>What you will learn</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Business Acumen</h3>
+          <p>Learn how HR work links to business goals and results.</p>
+        </div>
+        <div class="card">
+          <h3>Core HRBP Skills</h3>
+          <p>Build skills in consulting, HR numbers, and AI fluency.</p>
+        </div>
+        <div class="card">
+          <h3>Employee Experience</h3>
+          <p>Learn how to improve people’s experience at work.</p>
+        </div>
+        <div class="card">
+          <h3>Influence and Credibility</h3>
+          <p>Become someone leaders trust and listen to.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pill">Program Structure</div>
+      <h2>The course journey</h2>
+      <p class="lead">
+        The program is made up of 8 course areas and 1 final project.
+        Each one helps you grow step by step.
+      </p>
+
+      <div class="course-grid">
+
+        <div class="course">
+          <div class="course-head">
+            <h3>1. Becoming a Strategic HR Business Partner</h3>
+            <p>3 modules</p>
+          </div>
+          <div class="course-body">
+            <div class="module">
+              <h4>What it helps you do</h4>
+              <p>Learn the difference between basic HR work and strategic HR work.</p>
+              <ul>
+                <li>Understanding the HRBP role</li>
+                <li>Core capabilities of a great HRBP</li>
+                <li>The future-ready HRBP</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="course">
+          <div class="course-head">
+            <h3>2. Understanding Business Strategy</h3>
+            <p>2 modules</p>
+          </div>
+          <div class="course-body">
+            <div class="module">
+              <h4>What it helps you do</h4>
+              <p>See how strategy, culture, and performance fit together.</p>
+              <ul>
+                <li>HR and business strategy</li>
+                <li>Moving from strategy to execution</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="course">
+          <div class="course-head">
+            <h3>3. Customer-Centric HR</h3>
+            <p>1 module</p>
+          </div>
+          <div class="course-body">
+            <div class="module">
+              <h4>What it helps you do</h4>
+              <p>Improve HR processes so they work better for people and the business.</p>
+              <ul>
+                <li>The value of customer-centric HR</li>
+                <li>Understanding HR’s customer</li>
+                <li>Improving HR processes with customer-centricity</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="course">
+          <div class="course-head">
+            <h3>4. HR Consulting Skills</h3>
+            <p>4 modules</p>
+          </div>
+          <div class="course-body">
+            <div class="module">
+              <h4>What it helps you do</h4>
+              <p>Learn how to understand problems and build HR solutions that fit the business.</p>
+              <ul>
+                <li>Setting the stage for consulting success</li>
+                <li>Diagnosing the business problem</li>
+                <li>Designing the right solution</li>
+                <li>Creating an implementation plan and monitoring impact</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="course">
+          <div class="course-head">
+            <h3>5. Driving HR Impact with Metrics, Dashboards, and OKRs</h3>
+            <p>4 modules</p>
+          </div>
+          <div class="course-body">
+            <div class="module">
+              <h4>What it helps you do</h4>
+              <p>Use data to make better HR decisions and show business impact.</p>
+              <ul>
+                <li>Introduction to HR metrics</li>
+                <li>Reading HR dashboards</li>
+                <li>Using the HR value chain</li>
+                <li>HR KPIs and OKRs for measurable impact</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="course">
+          <div class="course-head">
+            <h3>6. Driving the Employee Experience</h3>
+            <p>2 modules</p>
+          </div>
+          <div class="course-body">
+            <div class="module">
+              <h4>What it helps you do</h4>
+              <p>Design better work experiences that help people stay engaged and do well.</p>
+              <ul>
+                <li>Redefining employee experience with design thinking</li>
+                <li>Creating impactful employee experiences</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="course">
+          <div class="course-head">
+            <h3>7. Building Influence and Credibility as an HRBP</h3>
+            <p>1 module</p>
+          </div>
+          <div class="course-body">
+            <div class="module">
+              <h4>What it helps you do</h4>
+              <p>Learn how to build trust and influence people without needing formal authority.</p>
+              <ul>
+                <li>Building trust</li>
+                <li>Building better stakeholder relationships</li>
+                <li>Influencing tactics</li>
+                <li>Matching tactics to the situation</li>
+                <li>Navigating office politics with integrity</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="course">
+          <div class="course-head">
+            <h3>8. AI Tutorials for HR Business Partners</h3>
+            <p>2 modules</p>
+          </div>
+          <div class="course-body">
+            <div class="module">
+              <h4>What it helps you do</h4>
+              <p>Use AI to save time on meetings, writing, and HR communication.</p>
+              <ul>
+                <li>Streamlining HR meetings with GenAI</li>
+                <li>AI for HR communications</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="callout">
+        <strong>Capstone Project:</strong> At the end, you complete a final project where you use what you learned to create practical work you can apply in your job.
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pill">How You Learn</div>
+      <h2>What the learning experience looks like</h2>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Real-world projects</h3>
+          <p>Practice with projects and case studies that feel like real work.</p>
+        </div>
+        <div class="card">
+          <h3>Self-paced learning</h3>
+          <p>Study anywhere, anytime, at a speed that works for you.</p>
+        </div>
+        <div class="card">
+          <h3>Community and coach</h3>
+          <p>Learn with other HR professionals and get support when needed.</p>
+        </div>
+        <div class="card">
+          <h3>Video lessons</h3>
+          <p>Watch short, easy-to-follow lessons from HR experts.</p>
+        </div>
+        <div class="card">
+          <h3>Interactive case studies</h3>
+          <p>Turn new knowledge into practical skills by trying it out.</p>
+        </div>
+        <div class="card">
+          <h3>Downloadable templates</h3>
+          <p>Use ready-made guides, checklists, and templates to save time.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      HR Business Partner 2.0 &#8211; Simplified Syllabus
+    </div>
+  </div>

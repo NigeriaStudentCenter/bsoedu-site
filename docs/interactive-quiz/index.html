@@ -1,4 +1,339 @@
-<!doctype html><html lang="en-GB"><head>
-  <meta name="robots" content="noindex"><meta charset="utf-8"><title>Moved | BSOE</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="https://bsoedu.org/hr-professionals/"><meta http-equiv="refresh" content="0; url=/bsoedu-site/hr-professionals/">
-</head><body><p>This page has moved to <a href="/bsoedu-site/hr-professionals/">https://bsoedu.org/hr-professionals/</a>.</p></body></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Quiz | BSOE</title>
+<meta name="description" content="ROI Quiz Use the information provided to choose the estimated ROI for MedCore after the first year of AI integration. Choose one answer What is the">
+<link rel="canonical" href="https://bsoedu.org/interactive-quiz/">
+<link rel="icon" href="/bsoedu-site/assets/favicon.png">
+<style>
+    :root{
+      --green:#0f4d3c;
+      --green2:#1c6b55;
+      --mint:#eaf3ee;
+      --cream:#fbfaf5;
+      --line:#d8e4dc;
+      --text:#1f2a24;
+      --muted:#5f6d66;
+      --white:#ffffff;
+      --good:#1f7a45;
+      --bad:#b42318;
+      --shadow:0 10px 28px rgba(0,0,0,.08);
+      --radius:20px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,#f3f7f4 0%, #edf4f0 100%);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    .wrap{
+      max-width:900px;
+      margin:0 auto;
+      padding:28px 18px 48px;
+    }
+
+    .hero{
+      background:linear-gradient(135deg,var(--green),var(--green2));
+      color:#fff;
+      border-radius:26px;
+      padding:34px 28px;
+      box-shadow:var(--shadow);
+      margin-bottom:22px;
+    }
+
+    .hero h1{
+      margin:0 0 10px;
+      font-size:2rem;
+      line-height:1.15;
+    }
+
+    .hero p{
+      margin:0;
+      color:rgba(255,255,255,.93);
+      max-width:800px;
+    }
+
+    .card{
+      background:var(--cream);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:24px 22px;
+    }
+
+    .kicker{
+      display:inline-block;
+      background:var(--mint);
+      color:var(--green);
+      border-radius:999px;
+      padding:8px 12px;
+      font-size:.9rem;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    h2{
+      margin:0 0 10px;
+      color:var(--green);
+      font-size:1.4rem;
+    }
+
+    p{margin:0 0 14px}
+
+    .question-box{
+      background:var(--white);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+      margin-top:14px;
+    }
+
+    .option{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+      margin:12px 0;
+      transition:background .15s ease,border-color .15s ease;
+    }
+
+    .option label{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    .option input{
+      margin-top:4px;
+      transform:scale(1.15);
+      accent-color:var(--green);
+      flex:0 0 auto;
+    }
+
+    .option.correct{
+      border-color:#b7dec5;
+      background:#f1fbf4;
+    }
+
+    .option.incorrect{
+      border-color:#efc0b9;
+      background:#fff5f3;
+    }
+
+    .toolbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      margin-top:18px;
+    }
+
+    .buttons{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    button{
+      border:none;
+      border-radius:999px;
+      padding:11px 16px;
+      font-size:.95rem;
+      cursor:pointer;
+      box-shadow:0 4px 12px rgba(0,0,0,.08);
+    }
+
+    .primary{background:var(--green);color:#fff}
+    .secondary{background:#fff;color:var(--green);border:1px solid var(--line)}
+    .ghost{background:var(--mint);color:var(--green)}
+
+    .result{
+      display:none;
+      margin-top:16px;
+      border-radius:16px;
+      padding:14px 16px;
+      font-weight:700;
+    }
+
+    .result.show{display:block}
+    .result.good{
+      background:#ebf7ef;
+      border:1px solid #cfe8d7;
+      color:var(--good);
+    }
+
+    .result.bad{
+      background:#fff1ef;
+      border:1px solid #f0d0cb;
+      color:var(--bad);
+    }
+
+    .explanation{
+      display:none;
+      margin-top:18px;
+      background:var(--mint);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+    }
+
+    .explanation.show{display:block}
+
+    .explanation h3{
+      margin:0 0 8px;
+      color:var(--green);
+    }
+
+    .explanation ul{
+      margin:8px 0 0 18px;
+      padding:0;
+    }
+
+    .explanation li{margin:0 0 8px}
+
+    @media (max-width:700px){
+      .hero h1{font-size:1.7rem}
+      .toolbar{align-items:flex-start}
+    }
+  </style>
+
+<style>.bsoe-tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media (max-width:700px){body *{min-width:0}.cover,.section{max-width:100%;box-sizing:border-box}.page{box-sizing:border-box}}</style>
+</head>
+<body>
+<div class="bsoe-libbar" style="all:initial;display:block;background:#2a1747;font-family:Inter,Arial,Helvetica,sans-serif;position:relative;z-index:50">
+<div style="max-width:1200px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between">
+<a href="/bsoedu-site/" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:16px"><img src="/bsoedu-site/assets/logo-256.png" alt="" width="30" height="30" style="border-radius:50%;background:#fff">BSOE</a>
+<span style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px">
+<a href="/bsoedu-site/hr-resources/" style="all:unset;cursor:pointer;color:#f3e8ff">&larr; AI for HR library</a>
+<a href="/bsoedu-site/hr-professionals/" style="all:unset;cursor:pointer;color:#f3e8ff">AI for HR programmes</a>
+<a href="/bsoedu-site/contact/?for=HR" style="all:unset;cursor:pointer;background:linear-gradient(135deg,#c9a24a,#ecd9a3);color:#2a1747;font-weight:700;padding:8px 14px;border-radius:999px">Book a free call</a></span></div></div>
+
+<div class="wrap">
+    <section class="hero">
+      <h1>ROI Quiz</h1>
+      <p>
+        Use the information provided to choose the estimated ROI for MedCore after the first year of AI integration.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="kicker">Choose one answer</div>
+      <h2>What is the estimated ROI for MedCore after the first year of AI integration?</h2>
+      <p>Select the best answer below.</p>
+
+      <div class="question-box">
+        <div class="option" id="opt1" data-correct="false">
+          <label>
+            <input type="radio" name="roi" value="49.50%" />
+            <span><strong>A.</strong> 49.50%</span>
+          </label>
+        </div>
+
+        <div class="option" id="opt2" data-correct="false">
+          <label>
+            <input type="radio" name="roi" value="31.62%" />
+            <span><strong>B.</strong> 31.62%</span>
+          </label>
+        </div>
+
+        <div class="option" id="opt3" data-correct="true">
+          <label>
+            <input type="radio" name="roi" value="55.47%" />
+            <span><strong>C.</strong> 55.47%</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="buttons">
+          <button class="primary" id="checkBtn">Check Answer</button>
+          <button class="secondary" id="resetBtn">Reset</button>
+          <button class="ghost" id="showBtn">Show Explanation</button>
+        </div>
+      </div>
+
+      <div class="result" id="resultBox"></div>
+
+      <div class="explanation" id="explanationBox">
+        <h3>Correct Answer: 55.47%</h3>
+        <p><strong>Why?</strong></p>
+        <ul>
+          <li><strong>Net Savings = R233,200</strong></li>
+          <li><strong>Initial Investment = R150,000</strong></li>
+          <li><strong>ROI = (Net Savings – Initial Investment) / Initial Investment × 100</strong></li>
+          <li><strong>ROI = (233,200 – 150,000) / 150,000 × 100</strong></li>
+          <li><strong>ROI = 83,200 / 150,000 × 100</strong></li>
+          <li><strong>ROI = 55.47%</strong></li>
+        </ul>
+        <p>
+          This means MedCore would get a positive return on its AI investment in the first year.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const options = document.querySelectorAll('.option');
+    const radios = document.querySelectorAll('input[name="roi"]');
+    const resultBox = document.getElementById('resultBox');
+    const explanationBox = document.getElementById('explanationBox');
+
+    function resetQuiz() {
+      radios.forEach(radio => radio.checked = false);
+      options.forEach(option => option.classList.remove('correct', 'incorrect'));
+      resultBox.className = 'result';
+      resultBox.textContent = '';
+      explanationBox.classList.remove('show');
+    }
+
+    function checkAnswer(showExplanation = false) {
+      options.forEach(option => option.classList.remove('correct', 'incorrect'));
+
+      const selected = document.querySelector('input[name="roi"]:checked');
+
+      if (!selected) {
+        resultBox.className = 'result show bad';
+        resultBox.textContent = 'Please select an answer first.';
+        if (showExplanation) explanationBox.classList.add('show');
+        return;
+      }
+
+      const selectedOption = selected.closest('.option');
+      const isCorrect = selectedOption.dataset.correct === 'true';
+
+      if (isCorrect) {
+        selectedOption.classList.add('correct');
+        resultBox.className = 'result show good';
+        resultBox.textContent = 'Correct — the estimated ROI is 55.47%.';
+      } else {
+        selectedOption.classList.add('incorrect');
+        document.querySelector('[data-correct="true"]').classList.add('correct');
+        resultBox.className = 'result show bad';
+        resultBox.textContent = 'That is not correct. The right answer is 55.47%.';
+      }
+
+      if (showExplanation) {
+        explanationBox.classList.add('show');
+      }
+    }
+
+    document.getElementById('checkBtn').addEventListener('click', () => checkAnswer(false));
+    document.getElementById('resetBtn').addEventListener('click', resetQuiz);
+    document.getElementById('showBtn').addEventListener('click', () => checkAnswer(true));
+  </script>
+
+<div style="all:initial;display:block;background:#2a1747;color:#e9ddf7;font-family:Inter,Arial,Helvetica,sans-serif;font-size:13px;text-align:center;padding:18px">
+&copy; The British School of Outdoor Education (BSOE) &middot; <a href="/bsoedu-site/privacy-policy/" style="color:#e9ddf7">Privacy</a> &middot; <a href="/bsoedu-site/hr-resources/" style="color:#e9ddf7">AI for HR library</a></div>
+</body>
+</html>

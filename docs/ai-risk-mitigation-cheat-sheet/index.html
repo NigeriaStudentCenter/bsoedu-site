@@ -1,4 +1,555 @@
-<!doctype html><html lang="en-GB"><head>
-  <meta name="robots" content="noindex"><meta charset="utf-8"><title>Moved | BSOE</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="https://bsoedu.org/hr-professionals/"><meta http-equiv="refresh" content="0; url=/bsoedu-site/hr-professionals/">
-</head><body><p>This page has moved to <a href="/bsoedu-site/hr-professionals/">https://bsoedu.org/hr-professionals/</a>.</p></body></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Risk Mitigation Cheat Sheet | BSOE</title>
+<meta name="description" content="AI Risk Mitigation Cheat Sheet A practical guide to the biggest AI risks in HR, with real-world examples and clear actions to support safer, fairer, and">
+<link rel="canonical" href="https://bsoedu.org/ai-risk-mitigation-cheat-sheet/">
+<link rel="icon" href="/bsoedu-site/assets/favicon.png">
+<style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e8eee8;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #17312b;
+      line-height: 1.6;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 18px 14px 42px;
+      box-sizing: border-box;
+    }
+
+    .cover {
+      background: #123f35;
+      border-radius: 26px;
+      padding: 52px 34px 38px;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .cover h1 {
+      margin: 0 0 14px;
+      font-size: 56px;
+      line-height: 1.05;
+      font-weight: 900;
+      color: #f2d14c;
+    }
+
+    .cover p {
+      margin: 0;
+      max-width: 820px;
+      font-size: 21px;
+      color: #ffffff;
+    }
+
+    .hero-grid,
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+      overflow: hidden;
+      margin-top: 18px;
+    }
+
+    .hero-card,
+    .box,
+    .check-box {
+      box-sizing: border-box;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .hero-card {
+      width: 31.3%;
+      float: left;
+      margin-right: 3.05%;
+      background: #1d5648;
+      min-height: 160px;
+    }
+
+    .hero-card:last-child {
+      margin-right: 0;
+    }
+
+    .hero-card h3 {
+      margin: 0 0 8px;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .hero-card p {
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .section {
+      background: #f8f7f1;
+      border-radius: 22px;
+      padding: 28px 26px;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+    }
+
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: 34px;
+      line-height: 1.18;
+      color: #123f35;
+      font-weight: 800;
+    }
+
+    .section h3 {
+      margin: 0 0 10px;
+      font-size: 23px;
+      line-height: 1.25;
+      color: #123f35;
+      font-weight: 800;
+    }
+
+    .section p,
+    .section li {
+      font-size: 18px;
+      color: #17312b;
+    }
+
+    .section ul,
+    .box ul,
+    .check-box ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .section li,
+    .box li,
+    .check-box li {
+      margin-bottom: 10px;
+    }
+
+    .box {
+      background: #ffffff;
+      border: 1px solid #d8ddd7;
+      margin-bottom: 14px;
+    }
+
+    .box.dark {
+      background: #1d5648;
+      border: none;
+    }
+
+    .box.dark h3,
+    .box.dark p,
+    .box.dark li,
+    .box.dark strong {
+      color: #ffffff;
+    }
+
+    .box.note {
+      background: #e5efe7;
+      border-left: 6px solid #123f35;
+    }
+
+    .box.warn {
+      background: #fff7dd;
+      border-left: 6px solid #d6a800;
+    }
+
+    .col-2 {
+      width: 48.7%;
+      float: left;
+      margin-right: 2.6%;
+    }
+
+    .col-2:nth-child(2n) {
+      margin-right: 0;
+    }
+
+    .col-3 {
+      width: 31.3%;
+      float: left;
+      margin-right: 3.05%;
+    }
+
+    .col-3:nth-child(3n) {
+      margin-right: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      padding: 14px 12px;
+      border-bottom: 1px solid #d8ddd7;
+      font-size: 16px;
+    }
+
+    th {
+      background: #123f35;
+      color: #ffffff;
+      font-size: 16px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mini-table th {
+      background: #1d5648;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .tag-blue {
+      background: #dfece8;
+      color: #123f35;
+    }
+
+    .tag-gold {
+      background: #fff1c4;
+      color: #8a5d00;
+    }
+
+    .tag-red {
+      background: #f8d9d9;
+      color: #9a1c1c;
+    }
+
+    .check-grid {
+      overflow: hidden;
+      margin-top: 16px;
+    }
+
+    .check-box {
+      width: 48.7%;
+      float: left;
+      margin-right: 2.6%;
+      background: #ffffff;
+      border: 1px solid #d8ddd7;
+      border-radius: 18px;
+      padding: 18px;
+      box-sizing: border-box;
+      margin-bottom: 14px;
+      min-height: 170px;
+    }
+
+    .check-box:nth-child(2n) {
+      margin-right: 0;
+    }
+
+    .check-box h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: #123f35;
+    }
+
+    .footer {
+      text-align: center;
+      color: #123f35;
+      font-size: 15px;
+      padding-top: 8px;
+    }
+
+    @media screen and (max-width: 980px) {
+      .hero-card,
+      .col-2,
+      .col-3,
+      .check-box {
+        width: 100%;
+        float: none;
+        margin-right: 0;
+      }
+
+      .cover h1 {
+        font-size: 42px;
+      }
+
+      .cover p,
+      .section p,
+      .section li,
+      th,
+      td {
+        font-size: 16px;
+      }
+    }
+  </style>
+
+<style>.bsoe-tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media (max-width:700px){body *{min-width:0}.cover,.section{max-width:100%;box-sizing:border-box}.page{box-sizing:border-box}}</style>
+</head>
+<body>
+<div class="bsoe-libbar" style="all:initial;display:block;background:#2a1747;font-family:Inter,Arial,Helvetica,sans-serif;position:relative;z-index:50">
+<div style="max-width:1200px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between">
+<a href="/bsoedu-site/" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:16px"><img src="/bsoedu-site/assets/logo-256.png" alt="" width="30" height="30" style="border-radius:50%;background:#fff">BSOE</a>
+<span style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px">
+<a href="/bsoedu-site/hr-resources/" style="all:unset;cursor:pointer;color:#f3e8ff">&larr; AI for HR library</a>
+<a href="/bsoedu-site/hr-professionals/" style="all:unset;cursor:pointer;color:#f3e8ff">AI for HR programmes</a>
+<a href="/bsoedu-site/contact/?for=HR" style="all:unset;cursor:pointer;background:linear-gradient(135deg,#c9a24a,#ecd9a3);color:#2a1747;font-weight:700;padding:8px 14px;border-radius:999px">Book a free call</a></span></div></div>
+
+<div class="page">
+
+    <div class="cover">
+      <h1>AI Risk Mitigation Cheat Sheet</h1>
+      <p>
+        A practical guide to the biggest AI risks in HR, with real-world examples and clear actions
+        to support safer, fairer, and more responsible use of AI.
+      </p>
+
+      <div class="hero-grid">
+        <div class="hero-card">
+          <h3>Inherent risks</h3>
+          <p>These risks come from the core technology itself and can affect many AI applications.</p>
+        </div>
+        <div class="hero-card">
+          <h3>Application-based risks</h3>
+          <p>These risks appear when AI is used inside HR workflows, decisions, and experiences.</p>
+        </div>
+        <div class="hero-card">
+          <h3>Compliance-based risks</h3>
+          <p>These risks relate to privacy, employment law, fairness, and legal accountability.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Introduction</h2>
+      <div class="grid-2">
+        <div class="box col-2">
+          <h3>Why this matters</h3>
+          <p>
+            AI in HR can improve speed, insight, and efficiency, but it can also create unfair decisions,
+            privacy problems, legal exposure, and loss of trust if it is not managed carefully.
+          </p>
+        </div>
+        <div class="box note col-2">
+          <h3>Main message</h3>
+          <p>
+            Responsible AI in HR needs more than good technology. It also needs governance,
+            human judgment, transparency, and regular review.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Inherent risks</h2>
+      <p>These risks come from the nature of AI systems themselves and can affect many use cases.</p>
+
+      <div class="bsoe-tablewrap"><table>
+        <thead>
+          <tr>
+            <th>Risk</th>
+            <th>What it means</th>
+            <th>Example</th>
+            <th>Mitigation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Bias and fairness</strong><br><span class="tag tag-red">High priority</span></td>
+            <td>AI trained on biased data can repeat or amplify unfair patterns in hiring, promotion, or performance decisions.</td>
+            <td>A recruitment tool favors candidates from certain universities or deprioritizes people with nonstandard grammar or accents.</td>
+            <td>Use diverse training data, run regular bias audits, and keep human oversight in important decisions.</td>
+          </tr>
+          <tr>
+            <td><strong>Opacity and explainability</strong><br><span class="tag tag-gold">Trust risk</span></td>
+            <td>Some AI systems act like black boxes, making it hard to explain how a decision was reached.</td>
+            <td>A workforce planning system recommends promotions, but HR cannot explain why those individuals were selected.</td>
+            <td>Use explainable AI, document how models work, and help HR teams interpret outputs clearly.</td>
+          </tr>
+          <tr>
+            <td><strong>Autonomy and unintended outcomes</strong><br><span class="tag tag-gold">Control risk</span></td>
+            <td>When AI works too independently, it can make mistakes or behave badly in unusual situations.</td>
+            <td>An AI system routes sensitive HR cases to the wrong people or misreads unconventional qualifications.</td>
+            <td>Test AI in realistic scenarios, limit full autonomy, and add human review for high-stakes decisions.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="section">
+      <h2>Application-based risks</h2>
+      <p>These risks emerge from how AI is used inside HR processes and employee-facing work.</p>
+
+      <div class="bsoe-tablewrap"><table class="mini-table">
+        <thead>
+          <tr>
+            <th>Risk</th>
+            <th>What it means</th>
+            <th>Example</th>
+            <th>Mitigation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Misalignment with organizational values</strong><br><span class="tag tag-gold">Culture risk</span></td>
+            <td>AI may optimize for efficiency while quietly undermining values like inclusion, wellbeing, or collaboration.</td>
+            <td>A recruitment tool improves speed but reduces diversity, or a recognition system rewards only the most visible teams.</td>
+            <td>Create ethical AI guidelines linked to company values, review systems regularly, and involve diverse stakeholders.</td>
+          </tr>
+          <tr>
+            <td><strong>Reputational damage</strong><br><span class="tag tag-red">Reputation risk</span></td>
+            <td>Poorly handled AI decisions can make the company look unfair, impersonal, or insensitive.</td>
+            <td>Automating layoffs damages morale, or employees distrust AI because its role is not explained clearly.</td>
+            <td>Communicate the purpose and limits of AI clearly, keep human oversight in sensitive areas, and engage employees early.</td>
+          </tr>
+          <tr>
+            <td><strong>Overreliance on automation</strong><br><span class="tag tag-gold">Human judgment risk</span></td>
+            <td>Too much dependence on AI can remove empathy, context, and nuanced judgment from HR decisions.</td>
+            <td>Automated performance reviews miss team dynamics, or automated engagement surveys produce shallow insights.</td>
+            <td>Use AI to support human expertise, not replace it, and review where human touch remains essential.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="section">
+      <h2>Compliance-based risks</h2>
+      <p>These risks relate to legal, regulatory, and data protection responsibilities in HR.</p>
+
+      <div class="bsoe-tablewrap"><table>
+        <thead>
+          <tr>
+            <th>Risk</th>
+            <th>What it means</th>
+            <th>Example</th>
+            <th>Mitigation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Data privacy violations</strong><br><span class="tag tag-red">Legal risk</span></td>
+            <td>AI often uses sensitive employee or applicant data, which creates privacy and security concerns.</td>
+            <td>Applicant information is exposed because of weak security, or employee data is processed without proper consent.</td>
+            <td>Use encryption, strict access controls, regular audits, and staff training on legal and ethical data handling.</td>
+          </tr>
+          <tr>
+            <td><strong>Discrimination and employment law compliance</strong><br><span class="tag tag-red">Regulatory risk</span></td>
+            <td>AI-driven decisions may create discriminatory outcomes that violate employment laws.</td>
+            <td>An AI hiring tool rejects women for leadership roles disproportionately, or performance tools penalize part-time staff unfairly.</td>
+            <td>Audit tools regularly, document AI decision processes, and involve legal teams in design and review.</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="section">
+      <h2>Quick comparison table</h2>
+      <div class="bsoe-tablewrap"><table class="mini-table">
+        <thead>
+          <tr>
+            <th>Risk category</th>
+            <th>Focus</th>
+            <th>Main concern</th>
+            <th>Best response</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Inherent risks</td>
+            <td>The AI system itself</td>
+            <td>Bias, poor explainability, and unsafe autonomy</td>
+            <td>Better data, stronger testing, transparency, and human review</td>
+          </tr>
+          <tr>
+            <td>Application-based risks</td>
+            <td>How AI is used in HR</td>
+            <td>Cultural mismatch, trust loss, and removal of human judgment</td>
+            <td>Align AI to values, communicate clearly, and keep people involved</td>
+          </tr>
+          <tr>
+            <td>Compliance-based risks</td>
+            <td>Laws and regulations</td>
+            <td>Privacy failures, discrimination, and legal penalties</td>
+            <td>Governance, audits, documentation, and legal oversight</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="section">
+      <h2>Checklist for responsible AI adoption</h2>
+      <div class="check-grid">
+        <div class="check-box">
+          <h3>Data and fairness</h3>
+          <ul>
+            <li>Data is inclusive and representative.</li>
+            <li>Bias audits are carried out regularly.</li>
+            <li>High-impact decisions are reviewed by humans.</li>
+          </ul>
+        </div>
+        <div class="check-box">
+          <h3>Transparency and explainability</h3>
+          <ul>
+            <li>AI outputs can be explained clearly.</li>
+            <li>Decision logic is documented.</li>
+            <li>Users know where AI is supporting decisions.</li>
+          </ul>
+        </div>
+        <div class="check-box">
+          <h3>Ethics and values</h3>
+          <ul>
+            <li>AI use aligns with organizational values.</li>
+            <li>Diversity, inclusion, and wellbeing are protected.</li>
+            <li>Stakeholders are involved in reviews.</li>
+          </ul>
+        </div>
+        <div class="check-box">
+          <h3>Compliance and governance</h3>
+          <ul>
+            <li>Privacy rules such as GDPR are followed.</li>
+            <li>Employment law risks are reviewed.</li>
+            <li>Potential impacts are assessed before rollout.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Final takeaway</h2>
+      <div class="grid-2">
+        <div class="box dark col-2">
+          <h3>Simple rule</h3>
+          <p>
+            AI in HR should improve decisions, not hide them, rush them, or make them less fair.
+          </p>
+        </div>
+        <div class="box note col-2">
+          <h3>Best practice</h3>
+          <p>
+            Combine strong governance, human oversight, clear communication, and regular auditing to keep AI safe and responsible.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      AI Risk Mitigation Cheat Sheet.
+    </div>
+
+  </div>
+
+<div style="all:initial;display:block;background:#2a1747;color:#e9ddf7;font-family:Inter,Arial,Helvetica,sans-serif;font-size:13px;text-align:center;padding:18px">
+&copy; The British School of Outdoor Education (BSOE) &middot; <a href="/bsoedu-site/privacy-policy/" style="color:#e9ddf7">Privacy</a> &middot; <a href="/bsoedu-site/hr-resources/" style="color:#e9ddf7">AI for HR library</a></div>
+</body>
+</html>

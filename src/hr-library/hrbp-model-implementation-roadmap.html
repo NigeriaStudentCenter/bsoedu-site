@@ -1,0 +1,586 @@
+<!--
+path: /hrbp-model-implementation-roadmap/
+title: HRBP Model Implementation Roadmap
+description: HRBP Model Implementation Roadmap A step-by-step planning guide for HR leaders to build a stronger, more strategic, AI-enabled HR Business Partner model.
+modified: 2026-03-21
+-->
+<style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e8eee8;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #17312b;
+      line-height: 1.6;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 14px 42px;
+      box-sizing: border-box;
+    }
+
+    .cover {
+      background: #123f35;
+      border-radius: 26px;
+      padding: 50px 34px 38px;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .cover h1 {
+      margin: 0 0 14px;
+      font-size: 56px;
+      line-height: 1.05;
+      font-weight: 900;
+      color: #f2d14c;
+    }
+
+    .cover p {
+      margin: 0;
+      max-width: 760px;
+      font-size: 21px;
+      color: #ffffff;
+    }
+
+    .hero-grid,
+    .grid-2,
+    .grid-3,
+    .grid-5 {
+      overflow: hidden;
+      margin-top: 18px;
+    }
+
+    .hero-card,
+    .box,
+    .step-box {
+      box-sizing: border-box;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .hero-card {
+      width: 31.3%;
+      float: left;
+      margin-right: 3.05%;
+      background: #1d5648;
+      min-height: 170px;
+    }
+
+    .hero-card:last-child {
+      margin-right: 0;
+    }
+
+    .hero-card h3 {
+      margin: 0 0 8px;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .hero-card p {
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .section {
+      background: #f8f7f1;
+      border-radius: 22px;
+      padding: 28px 26px;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+    }
+
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: 34px;
+      line-height: 1.18;
+      color: #123f35;
+      font-weight: 800;
+    }
+
+    .section h3 {
+      margin: 0 0 10px;
+      font-size: 23px;
+      line-height: 1.25;
+      color: #123f35;
+      font-weight: 800;
+    }
+
+    .section p,
+    .section li {
+      font-size: 18px;
+      color: #17312b;
+    }
+
+    .section ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .section li {
+      margin-bottom: 10px;
+    }
+
+    .muted {
+      color: #46645c;
+    }
+
+    .box {
+      background: #ffffff;
+      border: 1px solid #d8ddd7;
+      margin-bottom: 14px;
+    }
+
+    .box.dark {
+      background: #1d5648;
+      border: none;
+    }
+
+    .box.dark h3,
+    .box.dark p,
+    .box.dark li,
+    .box.dark strong {
+      color: #ffffff;
+    }
+
+    .box.note {
+      background: #e5efe7;
+      border-left: 6px solid #123f35;
+    }
+
+    .col-2 {
+      width: 48.7%;
+      float: left;
+      margin-right: 2.6%;
+    }
+
+    .col-2:nth-child(2n) {
+      margin-right: 0;
+    }
+
+    .col-3 {
+      width: 31.3%;
+      float: left;
+      margin-right: 3.05%;
+    }
+
+    .col-3:nth-child(3n) {
+      margin-right: 0;
+    }
+
+    .step-box {
+      width: 18.08%;
+      float: left;
+      margin-right: 2.4%;
+      background: #ffffff;
+      border: 1px solid #d8ddd7;
+      min-height: 220px;
+    }
+
+    .step-box:last-child {
+      margin-right: 0;
+    }
+
+    .step-num {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      text-align: center;
+      border-radius: 999px;
+      background: #123f35;
+      color: #ffffff;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .step-box h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .step-box p {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+
+    .timeline {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 6px 12px;
+      background: #e5efe7;
+      border-radius: 999px;
+      color: #123f35;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .kpi-list {
+      background: #ffffff;
+      border: 1px solid #d8ddd7;
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+
+    .placeholder {
+      background: #123f35;
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 24px;
+      margin-top: 18px;
+    }
+
+    .placeholder h3 {
+      color: #f2d14c;
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+
+    .placeholder p {
+      color: #ffffff;
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    .placeholder-box {
+      border: 2px dashed rgba(255,255,255,0.55);
+      border-radius: 18px;
+      padding: 26px 18px;
+      text-align: center;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .placeholder-box strong {
+      display: block;
+      font-size: 24px;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .placeholder-box span {
+      display: block;
+      color: rgba(255,255,255,0.92);
+      font-size: 16px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #123f35;
+      font-size: 15px;
+      padding-top: 8px;
+    }
+
+    @media screen and (max-width: 980px) {
+      .hero-card,
+      .col-2,
+      .col-3,
+      .step-box {
+        width: 100%;
+        float: none;
+        margin-right: 0;
+      }
+
+      .cover h1 {
+        font-size: 42px;
+      }
+
+      .cover p,
+      .section p,
+      .section li,
+      .step-box p {
+        font-size: 16px;
+      }
+    }
+  </style>
+<!--BODY-->
+<div class="page">
+
+    <div class="cover">
+      <h1>HRBP Model Implementation Roadmap</h1>
+      <p>
+        A step-by-step planning guide for HR leaders to build a stronger, more strategic,
+        AI-enabled HR Business Partner model.
+      </p>
+
+      <div class="hero-grid">
+        <div class="hero-card">
+          <h3>The goal</h3>
+          <p>Create an HRBP model that works well both strategically and operationally.</p>
+        </div>
+        <div class="hero-card">
+          <h3>What it needs</h3>
+          <p>Clear roles, strong processes, healthy stakeholder relationships, and the right skills.</p>
+        </div>
+        <div class="hero-card">
+          <h3>What it delivers</h3>
+          <p>Better business alignment, less admin work, more strategic capacity, and improved employee experience.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>A highly functional HRBP model</h2>
+      <div class="grid-2">
+        <div class="box col-2">
+          <h3>Operational level</h3>
+          <ul>
+            <li>There is a clear operating structure with explicit roles and responsibilities.</li>
+            <li>There are supporting processes, technologies, and data in place.</li>
+            <li>There are healthy relationships with business stakeholders to drive execution.</li>
+            <li>There are skilled HR professionals to deliver on expectations.</li>
+          </ul>
+        </div>
+        <div class="box col-2">
+          <h3>Strategic level</h3>
+          <ul>
+            <li>The model is clearly aligned with the business and HR strategic focus areas.</li>
+            <li>HR works according to the same logic as the business.</li>
+            <li>There is an aligned leadership team to deliver on the model.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box dark col-2">
+          <h3>Efficient operations</h3>
+          <p>A strong HRBP model uses AI-powered shared services to handle high-volume, repeatable work.</p>
+          <ul>
+            <li>Frees HRBPs from admin tasks</li>
+            <li>Improves employee support</li>
+            <li>Reduces duplication and cost</li>
+            <li>Makes scaling easier</li>
+          </ul>
+        </div>
+        <div class="box dark col-2">
+          <h3>Strategic alignment</h3>
+          <p>A strong HRBP model helps HR create business value through better talent, leadership, culture, and workforce planning.</p>
+          <ul>
+            <li>Shared language between HR and the business</li>
+            <li>More agility and innovation</li>
+            <li>Better engagement, productivity, and retention</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>5 steps to implement the HRBP model</h2>
+      <div class="grid-5">
+        <div class="step-box">
+          <div class="step-num">1</div>
+          <h3>Align the strategy</h3>
+          <p>Make sure the HR strategy supports the business strategy.</p>
+          <span class="timeline">Months 0 to 3</span>
+        </div>
+        <div class="step-box">
+          <div class="step-num">2</div>
+          <h3>Design the operating model</h3>
+          <p>Set up the HR function so it can deliver on the strategy.</p>
+          <span class="timeline">Months 3 to 6</span>
+        </div>
+        <div class="step-box">
+          <div class="step-num">3</div>
+          <h3>Align technology &#038; service delivery</h3>
+          <p>Use the right technologies to make HR efficient and effective.</p>
+          <span class="timeline">Months 6 to 9</span>
+        </div>
+        <div class="step-box">
+          <div class="step-num">4</div>
+          <h3>Analyze skills gaps</h3>
+          <p>Find out what skills the team needs to deliver the strategy.</p>
+          <span class="timeline">Months 9 to 14</span>
+        </div>
+        <div class="step-box">
+          <div class="step-num">5</div>
+          <h3>Monitor performance</h3>
+          <p>Track results and improve the model over time.</p>
+          <span class="timeline">Months 14 to 18</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Step 1. Define the strategy</h2>
+      <div class="grid-2">
+        <div class="box col-2">
+          <h3>What you need to do</h3>
+          <ul>
+            <li>Define HR objectives in line with business goals.</li>
+            <li>Understand the business vision, market challenges, and where HR can help most.</li>
+            <li>Outline how HR will create value through talent, leadership, culture, and creative HR practices.</li>
+          </ul>
+        </div>
+        <div class="box col-2">
+          <h3>Leadership considerations</h3>
+          <p>Use a SWOT analysis to understand the internal and external factors affecting HR.</p>
+          <p>Think beyond efficiency. AI may change roles, decision rights, accountability, and how work is shared between people and systems.</p>
+        </div>
+      </div>
+      <div class="box note">
+        <h3>Ask yourself</h3>
+        <ul>
+          <li>What decisions should AI handle, and what still needs human judgment?</li>
+          <li>What strategic outcomes should AI-augmented HRBPs influence?</li>
+          <li>Have AI considerations been built into the model from the start?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Step 2. Design the HRBP operating model</h2>
+      <div class="grid-2">
+        <div class="box col-2">
+          <h3>What you need to do</h3>
+          <ul>
+            <li>Define how AI-powered shared services absorb execution work.</li>
+            <li>Use swimlanes to show where AI executes, where HRBP judgment is needed, and where escalation happens.</li>
+            <li>Set clear decision ownership for automation, HRBPs, and COEs.</li>
+            <li>Validate the business case by comparing redesign costs with the value created.</li>
+          </ul>
+        </div>
+        <div class="box col-2">
+          <h3>Leadership considerations</h3>
+          <ul>
+            <li>Agree on what a strategic HRBP means in practice.</li>
+            <li>Agree on what HRBPs are no longer responsible for.</li>
+            <li>Agree where AI can operate autonomously and where human oversight is still needed.</li>
+          </ul>
+          <p><strong>Tip:</strong> Design for decision flow, not role labels.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="box col-3">
+          <h3>Business need: Reduce cost</h3>
+          <p>Free HRBPs from execution so they can focus on business impact.</p>
+          <ul>
+            <li>AI handles repeatable execution</li>
+            <li>Shared services reduce operational pull</li>
+            <li>Role boundaries stay clear</li>
+          </ul>
+        </div>
+        <div class="box col-3">
+          <h3>Business need: Improve satisfaction</h3>
+          <p>Enable HRBPs to focus on decision quality, not case handling.</p>
+          <ul>
+            <li>HRBPs own decision outcomes</li>
+            <li>AI improves consistency</li>
+            <li>COEs provide reusable logic</li>
+          </ul>
+        </div>
+        <div class="box col-3">
+          <h3>Business need: Navigate change</h3>
+          <p>Protect HRBP capacity for high-touch advisory work.</p>
+          <ul>
+            <li>HRBPs focus on complex people issues</li>
+            <li>AI and support layers reduce noise</li>
+            <li>Escalation reaches HRBPs only when needed</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Step 3. Align technology &#038; HR service delivery</h2>
+      <div class="grid-2">
+        <div class="box col-2">
+          <h3>What you need to do</h3>
+          <ul>
+            <li>Prioritize technologies that move execution and coordination away from HRBPs.</li>
+            <li>Design an ecosystem where core HR systems, talent solutions, and employee experience tools work together.</li>
+            <li>Plan a realistic tech roadmap for automation, AI-supported decisions, and governance.</li>
+            <li>Build AI readiness so HR teams can interpret insights and apply judgment well.</li>
+          </ul>
+        </div>
+        <div class="box col-2">
+          <h3>Ask yourself</h3>
+          <ul>
+            <li>Is your data infrastructure strong enough for AI-enabled decision-making?</li>
+            <li>Does your tech stack support end-to-end workflows?</li>
+            <li>Does your roadmap match how you want HRBPs to work in two to three years?</li>
+          </ul>
+          <p><strong>Tip:</strong> Design the user experience so employees and managers can complete routine actions without pulling HRBPs into the middle.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Step 4. Analyze skills gaps</h2>
+      <div class="grid-2">
+        <div class="box col-2">
+          <h3>What you need to do</h3>
+          <ul>
+            <li>Define the hard and soft skills HRBPs need.</li>
+            <li>Map current capabilities through audits, reviews, or 360 feedback.</li>
+            <li>Create training plans using workshops, mentoring, rotation, or formal learning.</li>
+          </ul>
+        </div>
+        <div class="box col-2">
+          <h3>Leadership considerations</h3>
+          <p>Use strategic workforce planning to forecast future business scenarios and talent needs.</p>
+          <p><strong>Tip:</strong> Strategic HRBPs build trust, open communication, strengthen culture, and positively affect business results.</p>
+        </div>
+      </div>
+
+      <div class="box note">
+        <h3>Who could be a good fit for an HRBP role?</h3>
+        <p>Use a simple decision path:</p>
+        <ul>
+          <li>Are they interested in the HRBP role?</li>
+          <li>Do they have the skills, or can those skills be developed?</li>
+          <li>Do they understand the expectations of the role?</li>
+          <li>Do they have the experience, or can that experience be built?</li>
+        </ul>
+        <p>If the answer becomes yes across those areas, they are a stronger fit for the HRBP talent pipeline.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Step 5. Monitor performance</h2>
+      <div class="grid-3">
+        <div class="box col-3">
+          <h3>Individual level</h3>
+          <p>Check whether HRBPs are creating value in line with the goals of the new model, or are simply busy.</p>
+        </div>
+        <div class="box col-3">
+          <h3>Departmental level</h3>
+          <p>Look at how far HRBPs have moved away from execution, the quality of HR decisions, the success of AI-enabled workflows, and capacity for strategic work.</p>
+        </div>
+        <div class="box col-3">
+          <h3>Organizational level</h3>
+          <p>Assess whether the AI-powered HRBP model supports the business with less friction and contributes to long-term goals.</p>
+        </div>
+      </div>
+
+      <div class="kpi-list">
+        <h3>Elements to consider</h3>
+        <ul>
+          <li>Set clear monitoring methods, benchmarks, and timelines.</li>
+          <li>Measure value using KPIs linked to business outcomes, such as stakeholder satisfaction or HR initiative ROI.</li>
+          <li>Review results regularly and assess both short-term outcomes and long-term strategic impact.</li>
+        </ul>
+      </div>
+
+      <div class="box note">
+        <h3>Leadership consideration</h3>
+        <p>Act as a change champion. Create a transition timeline, communication plan, and tactics for dealing with resistance.</p>
+        <p><strong>Tip:</strong> Identify your stakeholders early and understand how each one may influence the project.</p>
+      </div>
+
+      <div class="placeholder">
+        <h3>Stakeholder Management Playbook</h3>
+      <p>
+  
+</p>
+<div class="placeholder-box">
+  <strong> Stakeholder Management Playbook</strong>
+  <span>
+    <a href="/stakeholder-management-playbook/" target="_blank" rel="noopener noreferrer" style="color:#ffffff; font-weight:700; text-decoration:underline;">
+      View Stakeholder Management Playbook
+    </a>
+  </span>
+</div>
