@@ -456,3 +456,7 @@ html,.bg-dark,.site-footer { background:#140821; } .site-header { background:rgb
 .safety { background:#fff; border:2px solid #c026d3; border-radius:22px; padding:26px 28px; margin:26px 0 18px; } .safety h3 { margin:0 0 8px; } .safety p,.safety ul { margin:0 0 8px; } .safety li { margin-bottom:8px; } .safety a { font-weight:600; overflow-wrap:anywhere; } .contact-aside .safety { margin-top:0; }
 .field-note { font-size:.88rem; line-height:1.5; margin:0; color:#4c4357; } .founder { align-items:start; } #founder { scroll-margin-top:60px; }
 .form-wrap > .safety { margin:0 0 26px; }
+
+.portrait { width:260px; height:auto; aspect-ratio:3/4; object-fit:cover; border-radius:22px; border:6px solid #fff; outline:1px solid var(--sand); box-shadow:var(--shadow-lg); display:block; }
+.founder { grid-template-columns:260px 1fr; }
+@media (max-width: 760px) { .founder { grid-template-columns:1fr; } .portrait { width:180px; } }
