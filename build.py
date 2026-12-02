@@ -37,6 +37,7 @@ def rebase(text):
 
 NAV = [
     ("programs", "/programs/", "What we do"),
+    ("courses", "/courses/", "Courses"),
     ("hr", "/hr-professionals/", "AI for HR"),
     ("business", "/business-owners/", "Entrepreneurs"),
     ("students", "/students/", "Students"),
